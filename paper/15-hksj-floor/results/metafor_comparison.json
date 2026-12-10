@@ -1,0 +1,82 @@
+{
+ "fitted": 9363,
+ "wald_reml": {
+  "compared": 9363,
+  "metafor_failed": 0,
+  "limits_within_1e-6": 9360,
+  "limits_within_1e-4": 9361,
+  "differ_more": 2,
+  "null_conclusion_differs": 0,
+  "max_relative_difference": 1.2425719658450598,
+  "differing_ids": [
+   "CD011689_pub4_data__G10A11",
+   "CD011778_pub2_data__G2A3"
+  ]
+ },
+ "hksj_reml": {
+  "compared": 9363,
+  "metafor_failed": 0,
+  "limits_within_1e-6": 9360,
+  "limits_within_1e-4": 9361,
+  "differ_more": 2,
+  "null_conclusion_differs": 0,
+  "max_relative_difference": 0.9235100636506266,
+  "differing_ids": [
+   "CD011689_pub4_data__G10A11",
+   "CD011778_pub2_data__G2A3"
+  ]
+ },
+ "floored_reml": {
+  "compared": 9363,
+  "metafor_failed": 0,
+  "limits_within_1e-6": 9360,
+  "limits_within_1e-4": 9361,
+  "differ_more": 2,
+  "null_conclusion_differs": 0,
+  "max_relative_difference": 0.9235100636506266,
+  "differing_ids": [
+   "CD011689_pub4_data__G10A11",
+   "CD011778_pub2_data__G2A3"
+  ]
+ },
+ "hksj_dl": {
+  "compared": 9363,
+  "metafor_failed": 0,
+  "limits_within_1e-6": 9363,
+  "limits_within_1e-4": 9363,
+  "differ_more": 0,
+  "null_conclusion_differs": 0,
+  "max_relative_difference": 4.901376767368363e-12,
+  "differing_ids": []
+ },
+ "hksj_pm": {
+  "compared": 9342,
+  "metafor_failed": 21,
+  "limits_within_1e-6": 6996,
+  "limits_within_1e-4": 8928,
+  "differ_more": 414,
+  "null_conclusion_differs": 0,
+  "max_relative_difference": 0.572480801233013,
+  "differing_ids": [
+   "CD000028_pub4_data__G1A1",
+   "CD000478_pub5_data__G7A4",
+   "CD000512_pub3_data__G1A1",
+   "CD001059_pub6_data__G1A55",
+   "CD001059_pub6_data__G1A57",
+   "CD001059_pub6_data__G2A45",
+   "CD001703_pub4_data__G1A13",
+   "CD002042_pub6_data__G1A11",
+   "CD002042_pub6_data__G1A13",
+   "CD002042_pub6_data__G1A14",
+   "CD002042_pub6_data__G1A23",
+   "CD002112_pub2_data__G3A2",
+   "CD002243_pub5_data__G1A1",
+   "CD002243_pub5_data__G1A4",
+   "CD002243_pub5_data__G1A5"
+  ]
+ },
+ "primary_from_metafor": {
+  "n": 9363,
+  "changes": 626
+ }
+}
