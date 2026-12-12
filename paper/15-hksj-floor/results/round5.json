@@ -1,0 +1,216 @@
+{
+ "reml": {
+  "label": "REML (main)",
+  "n": 4096,
+  "reviews": 416,
+  "changes": 56,
+  "changes_pct": 1.3671875,
+  "changes_ci": [
+   0.8305886923907653,
+   1.9701892428745191
+  ],
+  "binds_pct": 51.123046875,
+  "sig_un": 1508,
+  "sig_fl": 1452,
+  "ratio_median": 1.055667316845474,
+  "ratio_iqr": [
+   1.021382462350474,
+   1.122705607067472
+  ]
+ },
+ "dl": {
+  "label": "DerSimonian-Laird",
+  "n": 4170,
+  "reviews": 417,
+  "changes": 53,
+  "changes_pct": 1.2709832134292565,
+  "changes_ci": [
+   0.8566520185178185,
+   1.7469051008133998
+  ],
+  "binds_pct": 36.930455635491604,
+  "sig_un": 1486,
+  "sig_fl": 1433,
+  "ratio_median": 1.0502435590207646,
+  "ratio_iqr": [
+   1.0179177612794557,
+   1.1154799547906804
+  ]
+ },
+ "pm": {
+  "label": "Paule-Mandel",
+  "n": 4170,
+  "reviews": 417,
+  "changes": 0,
+  "changes_pct": 0.0,
+  "changes_ci": [
+   0.0,
+   0.0
+  ],
+  "binds_pct": 0.0,
+  "sig_un": 1471,
+  "sig_fl": 1471,
+  "ratio_median": null,
+  "ratio_iqr": null
+ },
+ "reml_by_k": {
+  "3-4": {
+   "n": 1210,
+   "changes": 11,
+   "changes_pct": 0.9090909090909091,
+   "binds_pct": 55.78512396694215
+  },
+  "5-9": {
+   "n": 1428,
+   "changes": 23,
+   "changes_pct": 1.610644257703081,
+   "binds_pct": 53.36134453781513
+  },
+  ">=10": {
+   "n": 1458,
+   "changes": 22,
+   "changes_pct": 1.5089163237311385,
+   "binds_pct": 45.06172839506173
+  }
+ },
+ "reml_by_dtype": {
+  "binary": {
+   "n": 1919,
+   "changes": 36,
+   "changes_pct": 1.8759770713913497
+  },
+  "continuous": {
+   "n": 1711,
+   "changes": 8,
+   "changes_pct": 0.46756282875511396
+  },
+  "giv": {
+   "n": 466,
+   "changes": 12,
+   "changes_pct": 2.575107296137339
+  }
+ },
+ "matched_weights_n": 8671,
+ "matched_all": {
+  "n": 8671,
+  "changes": 577,
+  "changes_pct": 6.654365125129742,
+  "ci": [
+   5.971860947315826,
+   7.357296882470137
+  ]
+ },
+ "matched_regime": {
+  "label": "REML, matched weights only",
+  "n": 3827,
+  "reviews": 406,
+  "changes": 50,
+  "changes_pct": 1.3065064018813692,
+  "changes_ci": [
+   0.7003474805002825,
+   1.949282668877413
+  ],
+  "binds_pct": 50.30049647243271,
+  "sig_un": 1404,
+  "sig_fl": 1354,
+  "ratio_median": 1.052339931165092,
+  "ratio_iqr": [
+   1.019899925688676,
+   1.1150000472154686
+  ]
+ },
+ "unmatched_all": {
+  "n": 692,
+  "changes": 49,
+  "changes_pct": 7.08092485549133
+ },
+ "regime_changed_p": {
+  "n": 56,
+  "p_un_median": 0.03878178780246854,
+  "p_fl_median": 0.06574294482167126,
+  "p_fl_lt_0.10": 46
+ },
+ "all_changes_pct": 6.685891274164264,
+ "outside": {
+  "n": 5267,
+  "changes": 570,
+  "changes_pct": 10.82209986709702,
+  "k2": 2900,
+  "tau0_k3plus": 2367,
+  "tau_pos_k2": 1124
+ },
+ "table2": [
+  {
+   "label": "All meta-analyses",
+   "n": 9363,
+   "reviews": 534,
+   "binds": 5856,
+   "binds_pct": 62.54405639218199,
+   "ratio_q25": 1.0714996170623945,
+   "ratio_q50": 1.2633735059002655,
+   "ratio_q75": 1.960735811714516,
+   "sig_un": 2564,
+   "sig_fl": 1938,
+   "changes": 626,
+   "changes_pct": 6.685891274164264,
+   "ci": [
+    6.043865667459801,
+    7.37637205452082
+   ]
+  },
+  {
+   "label": "Handbook text selects HKSJ (variance above zero, 3 or more studies)",
+   "n": 4096,
+   "reviews": 416,
+   "binds": 2094,
+   "binds_pct": 51.123046875,
+   "ratio_q25": 1.021382462350474,
+   "ratio_q50": 1.055667316845474,
+   "ratio_q75": 1.122705607067472,
+   "sig_un": 1508,
+   "sig_fl": 1452,
+   "changes": 56,
+   "changes_pct": 1.3671875,
+   "ci": [
+    0.8305886923907653,
+    1.9701892428745191
+   ]
+  },
+  {
+   "label": "Two studies",
+   "n": 2900,
+   "reviews": 448,
+   "binds": 1776,
+   "binds_pct": 61.241379310344826,
+   "ratio_q25": 1.3976958849903915,
+   "ratio_q50": 2.273746870766363,
+   "ratio_q75": 4.837184056977542,
+   "sig_un": 304,
+   "sig_fl": 18,
+   "changes": 286,
+   "changes_pct": 9.862068965517242,
+   "ci": [
+    8.67210318244955,
+    11.03219637564732
+   ]
+  },
+  {
+   "label": "3 or more studies, variance estimated as zero",
+   "n": 2367,
+   "reviews": 404,
+   "binds": 1986,
+   "binds_pct": 83.90367553865653,
+   "ratio_q25": 1.2036269610957726,
+   "ratio_q50": 1.4364398709029809,
+   "ratio_q75": 1.9185850540298586,
+   "sig_un": 752,
+   "sig_fl": 468,
+   "changes": 284,
+   "changes_pct": 11.998310097169412,
+   "ci": [
+    10.214248439185353,
+    13.917397609838181
+   ]
+  }
+ ]
+}

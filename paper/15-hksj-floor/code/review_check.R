@@ -106,6 +106,7 @@ for (id in names(sp)) {
 }
 R <- do.call(rbind, rows)
 hb <- ifelse(!R$t0 & R$k >= 3, R$su, R$sw)
+reg <- !R$t0 & R$k >= 3   # the regime in which the Handbook text selects HKSJ, at the fitted tolerance
 
 groups <- function(S) {
   s <- do.call(rbind, lapply(S, function(d) {
@@ -126,9 +127,11 @@ num <- function(x) paste(sprintf('"%s": %s', names(x), signif(x, 6)), collapse =
 out <- sprintf(paste0('{"metafor": "%s", "loaded": %d, "analyses_with_two_names": %d, "eligible": %d, ',
   '"reviews": %d, "studies": %d, "primary": %d, "excl_unfloored": %d, "excl_floored": %d, "excl_wald": %d, ',
   '"floor_acts": %d, "tau2_zero_default": %d, "excl_handbook_default": %d, "floored_vs_handbook_default": %d, ',
+  '"regime_default_n": %d, "regime_default_changes": %d, "regime_default_floor_acts": %d, ',
   '"jackson_default": {"k3_n": %d, "k2_n": %d, "k3": {%s}, "k2": {%s}}}'),
   as.character(packageVersion("metafor")), loaded, mixed_names, nrow(R), length(unique(R$cd)), sum(R$k),
   sum(R$su & !R$sf), sum(R$su), sum(R$sf), sum(R$sw), sum(R$q < 1 - 1e-8), sum(R$t0), sum(hb), sum(R$sf != hb),
+  sum(reg), sum(reg & R$su & !R$sf), sum(reg & R$q < 1 - 1e-8),
   j$k3_n, j$k2_n, num(j$k3), num(j$k2))
 writeLines(out, file.path(args[2], "review_check.json"))
 cat(out, "\n")

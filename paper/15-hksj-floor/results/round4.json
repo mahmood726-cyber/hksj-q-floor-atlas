@@ -1,0 +1,49 @@
+{
+ "n": 9363,
+ "changes": 626,
+ "top10_changes": 128,
+ "top10_share_pct": 20.447284345047922,
+ "top10_analyses": 1315,
+ "lo10_n": 8048,
+ "lo10_changes": 498,
+ "lo10_pct": 6.187872763419483,
+ "lo10_ci": [
+  5.530639752698191,
+  6.896551724137931
+ ],
+ "random_one_per_review_mean_pct": 7.512359550561798,
+ "random_one_per_review_draw_range": [
+  5.617977528089887,
+  9.550561797752808
+ ],
+ "mean_within_review_pct": 7.55361593114259,
+ "boundary_n_finite": 603,
+ "boundary_zero_width_changed": 23,
+ "p_unfloored_quartiles": [
+  0.011107713164533992,
+  0.024999931814378946,
+  0.03831008242432899
+ ],
+ "p_floored_quartiles": [
+  0.08331815562084238,
+  0.14282417009828352,
+  0.2913680876305407
+ ],
+ "unfloored_p_gt_0.01": 460,
+ "unfloored_p_gt_0.05": 0,
+ "floored_p_lt_0.1": 208,
+ "floored_p_lt_0.2": 363,
+ "floored_p_lt_0.5": 548,
+ "unfloored_p_between_.01_.05": 460,
+ "unfloored_sig_finite_n": 2541,
+ "unfloored_sig_p_between_.01_.05": 1127,
+ "bind_n": 5856,
+ "bind_infinite": 35,
+ "bind_median_ratio_inf_kept": 1.263551197719401,
+ "bind_median_ratio_inf_dropped": 1.2587036643273295,
+ "chg_median_ratio_inf_kept": 4.325689390266366,
+ "chg_median_ratio_inf_dropped": 3.955396165613573,
+ "chg_infinite": 23,
+ "binds_tau0_share_pct": 64.24180327868852,
+ "tau0_binds_pct": 90.80376538740043
+}
