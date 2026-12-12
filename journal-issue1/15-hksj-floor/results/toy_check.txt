@@ -1,0 +1,1 @@
+max absolute difference between simulation code and metafor on three toy data sets: 5.07e-12 (criterion 1e-6): PASS

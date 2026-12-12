@@ -1,0 +1,18 @@
+{
+ "both": {
+  "changes": 481,
+  "n": 3313
+ },
+ "fixed": {
+  "changes": 64,
+  "n": 1128
+ },
+ "random": {
+  "changes": 32,
+  "n": 4230
+ },
+ "unmatched": {
+  "changes": 49,
+  "n": 692
+ }
+}
