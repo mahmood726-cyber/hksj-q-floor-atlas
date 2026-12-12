@@ -1,4 +1,4 @@
-# Supplement to: Does a floor on the Hartung-Knapp variance change conclusions? Evidence from Cochrane meta-analyses
+# Supplement to: Does a floor on the Hartung-Knapp variance change conclusions? Evidence from 9,363 meta-analyses in 534 Cochrane reviews and two simulations
 
 Reference numbers are those of the main article. Table and figure numbers here carry the prefix S.
 
@@ -6,20 +6,22 @@ Reference numbers are those of the main article. Table and figure numbers here c
 
 A written analysis plan (`ANALYSIS_PLAN.md`) was dated 9 December 2026, about 00:11 UTC, before any estimate for this analysis was computed. It is not a registration. It was written after an earlier, faulty analysis by the same author of the same collection, knowing that analysis' results, a rough partial re-check, the results of Jackson and colleagues [7], the Handbook text, and the structure (file and row counts, column names, data types) of the data. The plan's primary outcome was the percentage of all eligible meta-analyses in which the floor changes the conclusion about the null.
 
-Changes and additions after results were seen (all listed with their reasons in the plan file): the split by what the Handbook text selects; the subset whose stored weights match only a fixed-effect model; exclusion of rows marked as subgroup-only from the overall pool; coding "q < 1" as q < 1 − 10⁻⁸; solving REML by a grid search followed by bisection; refitting Paule-Mandel in metafor at a tighter tolerance; four further sensitivity analyses (only-event studies kept for risk ratios; identical study data counted once within a review; no study label shared within a review; zero-width intervals removed); alternative readings of the Handbook rule; and, in later versions, the analysis of the Handbook-selected situation as a secondary analysis, its variance-estimator, weights-matching and tolerance checks (Table S7), the distribution of q by situation, the leave-ten-reviews-out analysis, bias-corrected and accelerated intervals, and the p-value analysis. These are post hoc. The primary outcome (all eligible meta-analyses) and the eligibility rules of the plan were not changed. Two simulation plans (`SIMULATION_PLAN.md` and, for binary outcomes, `SIMULATION_PLAN_2.md`, file hashes in `results/plan_sim_sha256_before_run.txt` and `results/plan2_sha256_before_run.txt`) were each written before the first simulated data set of that simulation; both designs were run as written. The binary simulation was added after an editor's report pointed out that normal-effects settings do not represent sparse binary data.
+Changes and additions after results were seen (all listed with their reasons in the plan file): the split by what the Handbook text selects; the subset whose stored weights match only a fixed-effect model; exclusion of rows marked as subgroup-only from the overall pool; coding "q < 1" as q < 1 − 10⁻⁸; solving REML by a grid search followed by bisection; refitting Paule-Mandel in metafor at a tighter tolerance; four further sensitivity analyses (only-event studies kept for risk ratios; identical study data counted once within a review; no study label shared within a review; zero-width intervals removed); alternative readings of the Handbook rule; and, in later versions, the analysis of the Handbook-selected situation as a secondary analysis, its variance-estimator, weights-matching and tolerance checks (Table S7), the distribution of q by situation, the leave-ten-reviews-out analysis, bias-corrected and accelerated intervals, and the p-value analysis. These are post hoc. The primary outcome (all eligible meta-analyses) and the eligibility rules of the plan were not changed. Two simulation plans (`SIMULATION_PLAN.md` and, for binary outcomes, `SIMULATION_PLAN_2.md`, file hashes in `results/plan_sim_sha256_before_run.txt` and `results/plan2_sha256_before_run.txt`) were each written before the first simulated data set of that simulation; both designs were run as written. The binary simulation was added later because normal-effects settings do not represent sparse binary data. Later, both were also run with two studies (section G3) and further counts were made (`code/round8.py`); these are post hoc.
 
 ## B. What the Handbook and related sources say, and what we did not find
 
 Sources were read on 9 and 10 December 2026; short quotations, URLs and access dates are in `results/web_sources/web_sources.md`.
 
-- Cochrane Handbook version 6.5.1, chapter 10 (last updated November 2026; version line and section headings re-read on 10 December 2026): section 10.10.4.3 is titled "Prediction intervals from a random-effects meta-analysis" and is not about HKSJ; the sections on HKSJ are 10.10.4.4, "Implementing random-effects meta-analyses", and 10.10.4.5, "Interpretation of random-effects meta-analysis with few studies". The whole page text was passed through a web-text tool in two parts. Section 10.10.4.4 says the RevMan default is the Wald-type interval, that HKSJ can give overly narrow intervals when the between-study variance is estimated as zero, and that "users are prompted to use the HKSJ method when the between-study estimate is greater than zero". Section 10.10.4.5 says "Excessively wide confidence intervals are not uncommon when using the HKSJ method with two (or even three) studies." We found no floor, no max(1, q) form, and no use of "ad hoc" or "modified" for HKSJ. This is a negative finding from a tool summary of the page, not a character-level search.
+- Cochrane Handbook version 6.5.1, chapter 10 (last updated November 2026; version line and section headings re-read on 10 December 2026): section 10.10.4.3 is titled "Prediction intervals from a random-effects meta-analysis" and is not about HKSJ; the sections on HKSJ are 10.10.4.4, "Implementing random-effects meta-analyses", and 10.10.4.5, "Interpretation of random-effects meta-analysis with few studies". The whole page text was passed through a web-text tool in two parts. Section 10.10.4.4 says the RevMan default is the Wald-type interval, that HKSJ can give overly narrow intervals when the between-study variance is estimated as zero, and that "users are prompted to use the HKSJ method when the between-study estimate is greater than zero". Section 10.10.4.5 says "Excessively wide confidence intervals are not uncommon when using the HKSJ method with two (or even three) studies." We found no floor, no max(1, q) form, and no use of "ad hoc" or "modified" for HKSJ. The page was read through a text-extraction tool; a manual search has not been done. A scripted text search of the downloaded page on 12 December 2026 for "max(1", "ad hoc", "modified", "truncat" and "floor" found none of them.
 - The 2023 Cochrane Statistical Methods Group presentation [11]: slide 13 tabulates "modified HKSJ with q* = max{q, 1}" beside the Wald-type and HKSJ methods; slide 15 recommends HKSJ as the default when there are more than two studies and the heterogeneity variance is above zero, the Wald-type method in the absence of heterogeneity, and both methods for two studies. The modified method is not among the recommendations.
-- RevMan's own computational documentation was not found. What RevMan's software calculates is therefore not established by this study (a short test is in the human steps file).
+- RevMan's own computational documentation was not found. What RevMan's software calculates is therefore not established by this study.
 - metafor documentation: `test="adhoc"` is the Knapp-Hartung method with the restriction that the adjustment can never give standard errors smaller than the unadjusted ones, citing section 4.3 of Jackson et al. [7]; `test="knha"` has no such restriction. The page does not mention max(1, q).
 - Röver et al. [8] (abstract): "Use of the modified mKH procedure is recommended, especially when only a few studies contribute to the meta-analysis and the involved studies' precisions (standard errors) vary." The attribution of the modification to Knapp and Hartung [9] was taken from secondary sources; the abstract of [9] does not mention it and its full text was not read.
-- Searches: targeted PubMed, Europe PMC and web searches only, not systematic. An independent editor-panel search (PubMed) found two methods papers on HKSJ performance (PMIDs 24548571 and 26573817) and no study measuring the floor's effect across Cochrane data.
+- Searches were targeted PubMed, Europe PMC and web searches, not systematic.
 
 ## C. Handbook-selected situation (post hoc): sensitivity
+
+Using the Wald-type interval for three studies as well as for two (the Handbook also warns about three) leaves 3,374 meta-analyses with a variance above zero and four or more studies, of which 53 (1.6%) changed (post hoc; `results/round8.json`).
 
 **Table S7.** Handbook-selected situation (variance above zero, three or more studies): sensitivity of the number of meta-analyses and of the change in conclusion to the variance estimator, to the convergence tolerance, to stored weights, to number of studies and to data type.
 
@@ -37,13 +39,22 @@ Sources were read on 9 and 10 December 2026; short quotations, URLs and access d
 | REML, continuous data | 1,711 |  |  | 8 (0.5) |  |
 | REML, giv data | 466 |  |  | 12 (2.6) |  |
 
-With the DerSimonian-Laird estimator 53 of 4,170 (1.3%) changed; with analyses whose stored weights matched a standard model 50 of 3,827 (1.3%); at metafor's default convergence tolerance 58 of 4,633 (1.3%). Under Paule-Mandel estimation q equals 1 whenever τ² is above zero, so the floor cannot act.
+With the DerSimonian-Laird estimator 53 of 4,170 (1.3%) changed; with analyses whose stored weights matched a standard model 50 of 3,827 (1.3%); at metafor's default convergence tolerance 58 of 4,633 (1.3%).
 
 Intervals for the headline percentages. All meta-analyses: 6.69% (percentile 6.01 to 7.37; BCa 6.01 to 7.36; leave-one-review-out range 6.60 to 6.75). Handbook-selected situation: 1.37% (percentile 0.82 to 1.99; BCa 0.91 to 2.17; leave-one-review-out range 1.21 to 1.39); 33 of 416 reviews contribute any change (at most 8 in one review), against 268 of 534 reviews (at most 41) for all meta-analyses. The intervals describe this collection; they do not estimate a population rate, and they do not reflect the post hoc choice of the Handbook-selected situation (`results/round6.json`).
 
 Under Paule-Mandel estimation q equals 1 whenever τ² is above zero, so the floor cannot act in that situation and the result is zero by construction. The p-values of the 56 changed meta-analyses (unfloored median 0.039; floored median 0.066; below 0.10 in 46) were computed from the stored estimates and half-widths on a t-distribution with k − 1 degrees of freedom (`code/round5.py`). The 692 meta-analyses whose stored weights no standard model reproduced had a change rate of 7.1% (49 of 692) in the all-analyses comparison, close to the 6.7% overall.
 
 ## D. All-analyses results
+
+**Table S10.** The scale factor q by situation. The floor acts when q is below 1. Quartiles of q (25th / 50th / 75th), percentage with q below 1 and below 0.5.
+
+| Situation | n | q quartiles | q below 1, % | q below 0.5, % |
+|---|---|---|---|---|
+| All meta-analyses | 9,363 | 0.49 / 0.91 / 1.00 | 62.5 | 25.4 |
+| Handbook text selects HKSJ (variance above zero, 3 or more studies) | 4,096 | 0.89 / 1.00 / 1.09 | 51.1 | 0.6 |
+| Two studies | 2,900 | 0.12 / 0.63 / 1.00 | 61.2 | 45.6 |
+| 3 or more studies, variance estimated as zero | 2,367 | 0.32 / 0.55 / 0.84 | 83.9 | 43.7 |
 
 **Table S1.** How often the floor acts, how much it widens the interval, and the primary outcome. Width ratio: floored ÷ unfloored width, median (IQR), where q < 1. Primary outcome: the floor removes exclusion of the null; 95% CI from resampling reviews.
 
@@ -176,34 +187,53 @@ Design as in the main text and in `SIMULATION_PLAN.md`: k in {3, 5, 10, 20}, tru
 
 ### G2. Binary-outcome simulation
 
-Plan: `SIMULATION_PLAN_2.md` (hash in `results/plan2_sha256_before_run.txt`, written before the run; run as written, seed 20261212, code `code/simulate2.py`, output `results/simulation2.csv`). Control risk 0.10 or 0.02, k in {3, 5, 10}, true τ² of the log odds ratio in {0, 0.1, 0.4}, per-arm size log-uniform from 20 to 400, equal arms and fixed control risk across studies, 0.5 added to every cell of a study only if a cell is zero, studies with no events or only events in both arms excluded, replications with fewer than two usable studies discarded (at most 3.0%, only with k = 3 and risk 0.02). Limits: no baseline-risk variation, no small-study effects, no exact or beta-binomial methods; the intervals use the continuity-corrected log odds ratio, as in the data analysis. The Wald-type interval over-covers under sparse events here, which is why a conservative floor looks less costly there than with normal effects.
+Plan: `SIMULATION_PLAN_2.md` (hash in `results/plan2_sha256_before_run.txt`, written before the run; run as written, seed 20261212, code `code/simulate2.py`, output `results/simulation2.csv`). Control risk 0.10 or 0.02, k in {3, 5, 10}, true τ² of the log odds ratio in {0, 0.1, 0.4}, per-arm size log-uniform from 20 to 400, equal arms and fixed control risk across studies, 0.5 added to every cell of a study only if a cell is zero, studies with no events or only events in both arms excluded, replications with fewer than two usable studies discarded (at most 3.0%, with k = 3 and risk 0.02; 0.1% or less with more studies). Limits: no baseline-risk variation, no small-study effects, no exact or beta-binomial methods; the intervals use the continuity-corrected log odds ratio, as in the data analysis. The Wald-type interval over-covers here under sparse events with little heterogeneity, which is why a conservative floor looks less costly there than with normal effects.
 
 **Table S9.** Binary-outcome simulation (log odds ratio; unequal study sizes): coverage (%) of the 95% interval for the true effect, power (%) against a true log odds ratio of 0.7, percentage of replications with a zero cell (0.5 added) and percentage discarded (fewer than two usable studies). 10,000 replications per row; Monte Carlo standard error 0.4 percentage points or less.
 
 | Control risk | Studies | True τ² | Cov: Wald REML | Cov: Wald DL | Cov: HKSJ unfloored | Cov: HKSJ floored | Power: unfloored | Power: floored | Zero cell, % | Discarded, % |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 0.02 | 3 | 0 | 98.4 | 98.4 | 94.3 | 100.0 | 15.2 | 0.0 | 8 | 0.0 |
-| 0.02 | 3 | 0.1 | 97.4 | 97.4 | 93.8 | 100.0 | 15.8 | 0.1 | 60 | 2.9 |
-| 0.02 | 3 | 0.4 | 94.7 | 94.8 | 93.6 | 100.0 | 14.8 | 1.1 | 8 | 0.0 |
-| 0.02 | 5 | 0 | 98.2 | 98.1 | 94.8 | 99.9 | 33.0 | 9.2 | 61 | 3.0 |
-| 0.02 | 5 | 0.1 | 97.4 | 97.5 | 94.7 | 99.9 | 30.6 | 11.9 | 12 | 0.0 |
-| 0.02 | 5 | 0.4 | 93.7 | 94.0 | 93.8 | 99.2 | 28.1 | 15.8 | 64 | 3.0 |
-| 0.02 | 10 | 0 | 98.0 | 98.0 | 95.7 | 99.4 | 68.5 | 53.1 | 12 | 0.0 |
-| 0.02 | 10 | 0.1 | 97.0 | 97.0 | 94.9 | 99.1 | 64.2 | 52.5 | 78 | 0.1 |
-| 0.02 | 10 | 0.4 | 92.5 | 92.5 | 92.5 | 96.2 | 58.3 | 51.6 | 14 | 0.0 |
-| 0.1 | 3 | 0 | 96.9 | 97.0 | 95.5 | 100.0 | 39.7 | 10.0 | 79 | 0.0 |
-| 0.1 | 3 | 0.1 | 91.8 | 92.1 | 94.3 | 99.9 | 29.6 | 12.2 | 18 | 0.0 |
-| 0.1 | 3 | 0.4 | 86.1 | 86.7 | 93.6 | 99.2 | 19.4 | 11.0 | 80 | 0.0 |
-| 0.1 | 5 | 0 | 96.7 | 96.7 | 95.0 | 99.7 | 80.0 | 73.3 | 24 | 0.0 |
-| 0.1 | 5 | 0.1 | 92.0 | 92.2 | 93.6 | 98.3 | 62.5 | 56.3 | 95 | 0.0 |
-| 0.1 | 5 | 0.4 | 87.3 | 87.6 | 92.5 | 95.6 | 39.6 | 36.2 | 27 | 0.0 |
-| 0.1 | 10 | 0 | 96.6 | 96.7 | 95.2 | 98.6 | 99.2 | 99.0 | 95 | 0.0 |
-| 0.1 | 10 | 0.1 | 92.8 | 92.9 | 93.6 | 96.1 | 95.3 | 94.7 | 33 | 0.0 |
-| 0.1 | 10 | 0.4 | 89.3 | 89.6 | 92.4 | 93.4 | 76.1 | 75.1 | 96 | 0.0 |
+| 0.02 | 3 | 0 | 98.4 | 98.4 | 94.3 | 100.0 | 15.2 | 0.0 | 60 | 2.9 |
+| 0.02 | 3 | 0.1 | 97.4 | 97.4 | 93.8 | 100.0 | 15.8 | 0.1 | 61 | 3.0 |
+| 0.02 | 3 | 0.4 | 94.7 | 94.8 | 93.6 | 100.0 | 14.8 | 1.1 | 64 | 3.0 |
+| 0.02 | 5 | 0 | 98.2 | 98.1 | 94.8 | 99.9 | 33.0 | 9.2 | 78 | 0.1 |
+| 0.02 | 5 | 0.1 | 97.4 | 97.5 | 94.7 | 99.9 | 30.6 | 11.9 | 79 | 0.0 |
+| 0.02 | 5 | 0.4 | 93.7 | 94.0 | 93.8 | 99.2 | 28.1 | 15.8 | 80 | 0.0 |
+| 0.02 | 10 | 0 | 98.0 | 98.0 | 95.7 | 99.4 | 68.5 | 53.1 | 95 | 0.0 |
+| 0.02 | 10 | 0.1 | 97.0 | 97.0 | 94.9 | 99.1 | 64.2 | 52.5 | 95 | 0.0 |
+| 0.02 | 10 | 0.4 | 92.5 | 92.5 | 92.5 | 96.2 | 58.3 | 51.6 | 96 | 0.0 |
+| 0.1 | 3 | 0 | 96.9 | 97.0 | 95.5 | 100.0 | 39.7 | 10.0 | 8 | 0.0 |
+| 0.1 | 3 | 0.1 | 91.8 | 92.1 | 94.3 | 99.9 | 29.6 | 12.2 | 8 | 0.0 |
+| 0.1 | 3 | 0.4 | 86.1 | 86.7 | 93.6 | 99.2 | 19.4 | 11.0 | 12 | 0.0 |
+| 0.1 | 5 | 0 | 96.7 | 96.7 | 95.0 | 99.7 | 80.0 | 73.3 | 12 | 0.0 |
+| 0.1 | 5 | 0.1 | 92.0 | 92.2 | 93.6 | 98.3 | 62.5 | 56.3 | 14 | 0.0 |
+| 0.1 | 5 | 0.4 | 87.3 | 87.6 | 92.5 | 95.6 | 39.6 | 36.2 | 18 | 0.0 |
+| 0.1 | 10 | 0 | 96.6 | 96.7 | 95.2 | 98.6 | 99.2 | 99.0 | 24 | 0.0 |
+| 0.1 | 10 | 0.1 | 92.8 | 92.9 | 93.6 | 96.1 | 95.3 | 94.7 | 27 | 0.0 |
+| 0.1 | 10 | 0.4 | 89.3 | 89.6 | 92.4 | 93.4 | 76.1 | 75.1 | 33 | 0.0 |
+
+### G3. Two studies (post hoc)
+
+Added post hoc on 12 December 2026, because two-study analyses supply 286 of the 626 changed meta-analyses. The generating models, estimators and 10,000 replications of G and G2 with k = 2 and new seeds (`code/simulate_k2.py`, output `results/simulation_k2.csv`). There was no separate written plan.
+
+**Table S11.** Simulations with two studies (post hoc): coverage (%) of the 95% interval and power (%; true effect 0.3 for normal effects, true log odds ratio 0.7 for binary outcomes). 10,000 replications per row; replications with fewer than two usable studies discarded.
+
+| Design | Control risk | True τ² | Cov: Wald REML | Cov: Wald DL | Cov: HKSJ unfloored | Cov: HKSJ floored | Power: unfloored | Power: floored |
+|---|---|---|---|---|---|---|---|---|
+| normal | not applicable | 0 | 96.1 | 96.1 | 94.7 | 100.0 | 10.1 | 0.00 |
+| normal | not applicable | 0.05 | 90.5 | 90.5 | 95.3 | 100.0 | 7.5 | 0.00 |
+| normal | not applicable | 0.2 | 83.1 | 83.1 | 94.8 | 100.0 | 6.6 | 0.00 |
+| normal | not applicable | 0.5 | 77.8 | 77.8 | 94.3 | 100.0 | 6.5 | 0.03 |
+| binary | 0.02 | 0 | 98.6 | 98.6 | 94.2 | 100.0 | 9.9 | 0.00 |
+| binary | 0.02 | 0.1 | 97.6 | 97.6 | 93.9 | 100.0 | 10.2 | 0.00 |
+| binary | 0.02 | 0.4 | 94.6 | 94.6 | 93.1 | 100.0 | 9.6 | 0.00 |
+| binary | 0.1 | 0 | 96.7 | 96.7 | 95.9 | 100.0 | 15.2 | 0.00 |
+| binary | 0.1 | 0.1 | 91.8 | 91.8 | 94.9 | 100.0 | 12.8 | 0.00 |
+| binary | 0.1 | 0.4 | 84.5 | 84.5 | 94.4 | 100.0 | 10.3 | 0.02 |
 
 ## H. Reporting topics
 
-No published reporting checklist fits this design. The topics below follow Murad and Wang [13], which was adapted from PRISMA; STROBE fits poorly because the unit of analysis is a meta-analysis. The wording is ours and this table is a transparency aid, not a completed published checklist.
+No published reporting checklist fits this design. The topics below follow Murad and Wang [16], which was adapted from PRISMA; STROBE fits poorly because the unit of analysis is a meta-analysis. The wording is ours and this table is a transparency aid, not a completed published checklist.
 
 | Topic | Where reported |
 |---|---|
@@ -221,36 +251,10 @@ No published reporting checklist fits this design. The topics below follow Murad
 | Checks of calculations | Methods: Checks; Supplement section F |
 | Risk of bias of reviews or studies | Not assessed; the comparison is of arithmetic on the same data |
 | Characteristics of included material | Table 1 |
-| Results with uncertainty | Results; Tables 2 and S1 to S7 |
+| Results with uncertainty | Results; Tables 2 and S1 to S11 |
 | Limitations and bounds of interpretation | Discussion |
 | Funding, interests, data and code | Declarations |
 
-## I. Limitations: how each referee-level limitation is handled
-
-F = addressed here by further analysis; H = a short human step is prepared in the human-steps file; X = fundamental, stated as a limit on the claim.
-
-| Limitation | Class | What was done or what remains |
-|---|---|---|
-| Sample of 595 files not documented or random | H, X | Representativeness cannot be fixed by analysis. Step: map the files to Cochrane review groups and years. Percentages are stated to describe this collection |
-| 692 meta-analyses with unreproduced weights | F | Main results repeated without them (Table S7); change rate 1.3% in the Handbook-selected situation, 6.7% overall |
-| Study data not checked against trial reports or RevMan outputs | H | Step: check 30 random analyses against the Cochrane Library |
-| No second person repeated the work | H | Step: independent re-run (human-steps file) |
-| Handbook rule is our reading | F, H | Alternative readings reported (Table S3). Step: a second statistician confirms the reading |
-| What RevMan's software calculates | H | Step: run 10 chosen meta-analyses in RevMan and compare with the floored and unfloored intervals |
-| Zero call for τ² depends on tolerance | F | Handbook-selected situation recomputed at metafor's default tolerance (58 of 4,633; main text; Table S7) |
-| Handbook-selected situation partly follows from its definition | F | Distribution of q by situation (Table 3); the 6.7% all-analyses figure is primary |
-| Percentile bootstrap on a clustered, heavy-tailed count | F | BCa and leave-one-review-out intervals (section C) |
-| Three analyses where metafor differs at 10⁻⁶ | F, H | Named and explained in the main text; step 10 of the human steps |
-| Analyses within a review overlap | F | Review-resampled intervals; equal weighting; one analysis per review; ten largest reviews removed; identical data counted once |
-| Exclusion of the null is a dichotomy | F | Distribution of p-values for the changed analyses |
-| Which interval is correct | F, X | Two simulations with known truth were run (normal effects; binary with sparse events): unfloored HKSJ closest to nominal in those settings. It does not settle the question for Cochrane data (baseline-risk variation, non-normal effects, bias): X |
-| Plan was post hoc and not registered | X | Reported as post hoc; the headline choice is labelled post hoc |
-| Sample size of two-study analyses (31%) | F | Reported separately; the Handbook-selected situation excludes them |
-| Effect measure inferred from stored values | F | Every estimable study estimate matched the stored value in all 9,363 |
-| Licence and terms for the source collection | H | Owner to confirm with the rights holder; no study-level rows are shipped |
-| Earlier article on the collection used a faulty loader | H | Owner decision on a correction notice |
-| Prediction intervals, meta-regression, Bayesian methods not studied | X | Outside scope |
-
-## J. Earlier version of this work
+## I. Earlier version of this work
 
 An earlier note by the same author in a public code repository reported a median width ratio of 3.64 among meta-analyses with no estimated heterogeneity and that the Handbook requires the floor. Both statements are wrong. Of the 3,677 analyses it used, 1,616 were continuous or generic inverse-variance data read as binary data with no events, and 1,925 combined more than one comparison. Applying its definition to the corrected data gives a median of 1.52 (4,108 analyses), with the conclusion changed in 13.3%. The Handbook text describes no floor (section B).

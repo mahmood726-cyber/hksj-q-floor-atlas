@@ -154,18 +154,18 @@ def tables():
              "two": "Two studies", "tau0_k3": "3 or more studies, variance estimated as zero"}
     qrows = [[names[k], f"{v['n']:,}", f"{v['q25']:.2f} / {v['q50']:.2f} / {v['q75']:.2f}", f"{v['pct_below_1']:.1f}", f"{v['pct_below_0.5']:.1f}"]
              for k, v in R6["q_by_situation"].items()]
-    m3 = ("**Table 3.** The scale factor q by situation. The floor acts when q is below 1. Quartiles of q (25th / 50th / 75th), "
+    m3 = ("**Table S10.** The scale factor q by situation. The floor acts when q is below 1. Quartiles of q (25th / 50th / 75th), "
           "percentage with q below 1 and below 0.5.\n\n"
           + table(["Situation", "n", "q quartiles", "q below 1, %", "q below 0.5, %"], qrows))
     sim = pd.read_csv(ROOT / "results" / "simulation.csv")
     cov = sim.pivot_table(index=["k", "tau2"], columns="method", values="coverage").reset_index()
     srows2 = [[int(r.k), f"{r.tau2:g}", f"{r.wald_reml:.1f}", f"{r.wald_dl:.1f}", f"{r.hksj_unfloored:.1f}", f"{r.hksj_floored:.1f}"] for r in cov.itertuples()]
-    m4 = ("**Table 4.** Simulation with known truth: coverage (%) of the 95% interval for the true effect, 10,000 replications per row "
+    m4 = ("**Table 3.** Simulation with known truth: coverage (%) of the 95% interval for the true effect, 10,000 replications per row "
           "(Monte Carlo standard error 0.2 percentage points or less). Nominal coverage is 95%.\n\n"
           + table(["Studies", "True τ²", "Wald-type, REML", "Wald-type, DerSimonian-Laird", "HKSJ unfloored", "HKSJ floored"], srows2))
     pw = sim.pivot_table(index=["k", "tau2"], columns="method", values="power_mu0.3").reset_index()
     wdt = sim.pivot_table(index=["k", "tau2"], columns="method", values="median_width_rel_wald_reml").reset_index()
-    ex = sim[sim.method == "wald_reml"][["k", "tau2", "pct_q_below_1", "pct_tau2_zero"]].reset_index(drop=True)
+    ex = sim[sim.method == "wald_reml"].sort_values(["k", "tau2"])[["k", "tau2", "pct_q_below_1", "pct_tau2_zero"]].reset_index(drop=True)
     prow = [[int(r.k), f"{r.tau2:g}", f"{r.wald_reml:.1f}", f"{r.wald_dl:.1f}", f"{r.hksj_unfloored:.1f}", f"{r.hksj_floored:.1f}",
              f"{w.hksj_unfloored:.2f}", f"{w.hksj_floored:.2f}", f"{x.pct_q_below_1:.1f}", f"{x.pct_tau2_zero:.1f}"]
             for r, w, x in zip(pw.itertuples(), wdt.itertuples(), ex.itertuples())]
@@ -176,7 +176,7 @@ def tables():
     s2 = pd.read_csv(ROOT / "results" / "simulation2.csv")
     c2 = s2.pivot_table(index=["p0", "k", "tau2"], columns="method", values="coverage").reset_index()
     p2 = s2.pivot_table(index=["p0", "k", "tau2"], columns="method", values="power_mu0.7").reset_index()
-    z2 = s2[s2.method == "wald_reml"][["pct_zero_cell", "pct_discarded"]].reset_index(drop=True)
+    z2 = s2[s2.method == "wald_reml"].sort_values(["p0", "k", "tau2"])[["pct_zero_cell", "pct_discarded"]].reset_index(drop=True)
     r9 = [[f"{r.p0:g}", int(r.k), f"{r.tau2:g}", f"{r.wald_reml:.1f}", f"{r.wald_dl:.1f}", f"{r.hksj_unfloored:.1f}", f"{r.hksj_floored:.1f}",
            f"{w.hksj_unfloored:.1f}", f"{w.hksj_floored:.1f}", f"{x.pct_zero_cell:.0f}", f"{x.pct_discarded:.1f}"]
           for r, w, x in zip(c2.itertuples(), p2.itertuples(), z2.itertuples())]
@@ -185,8 +185,17 @@ def tables():
             "(fewer than two usable studies). 10,000 replications per row; Monte Carlo standard error 0.4 percentage points or less.\n\n"
             + table(["Control risk", "Studies", "True τ²", "Cov: Wald REML", "Cov: Wald DL", "Cov: HKSJ unfloored", "Cov: HKSJ floored",
                      "Power: unfloored", "Power: floored", "Zero cell, %", "Discarded, %"], r9))
-    main = {"TABLE1": t1, "TABLE2": m2, "TABLE3": m3, "TABLE4": m4}
-    supp = {"S9": t_s9, "S8": t_s8, "S1": t2, "S2": t3, "S3": t4, "S4": t5, "S5": t6, "S6": t7, "S7": t_s7}
+    k2 = pd.read_csv(ROOT / "results" / "simulation_k2.csv").fillna({"p0": 0})
+    ck = k2.pivot_table(index=["design", "p0", "tau2"], columns="method", values="coverage").reset_index()
+    pk = k2.pivot_table(index=["design", "p0", "tau2"], columns="method", values="power").reset_index()
+    ck = ck.sort_values(["design", "p0", "tau2"], ascending=[False, True, True]); pk = pk.sort_values(["design", "p0", "tau2"], ascending=[False, True, True])
+    r11 = [[r.design, "not applicable" if r.p0 == 0 else f"{r.p0:g}", f"{r.tau2:g}", f"{r.wald_reml:.1f}", f"{r.wald_dl:.1f}", f"{r.hksj_unfloored:.1f}", f"{r.hksj_floored:.1f}",
+            f"{w.hksj_unfloored:.1f}", f"{w.hksj_floored:.2f}"] for r, w in zip(ck.itertuples(), pk.itertuples())]
+    t_s11 = ("**Table S11.** Simulations with two studies (post hoc): coverage (%) of the 95% interval and power (%; true effect 0.3 for normal effects, "
+             "true log odds ratio 0.7 for binary outcomes). 10,000 replications per row; replications with fewer than two usable studies discarded.\n\n"
+             + table(["Design", "Control risk", "True τ²", "Cov: Wald REML", "Cov: Wald DL", "Cov: HKSJ unfloored", "Cov: HKSJ floored", "Power: unfloored", "Power: floored"], r11))
+    main = {"TABLE1": t1, "TABLE2": m2, "TABLE4": m4}
+    supp = {"S11": t_s11, "S10": m3, "S9": t_s9, "S8": t_s8, "S1": t2, "S2": t3, "S3": t4, "S4": t5, "S5": t6, "S6": t7, "S7": t_s7}
     return main, supp
 
 

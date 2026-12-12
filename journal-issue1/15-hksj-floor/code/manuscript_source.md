@@ -1,4 +1,4 @@
-# Does a floor on the Hartung-Knapp variance change conclusions? Evidence from 9,363 Cochrane meta-analyses and two simulations
+# Does a floor on the Hartung-Knapp variance change conclusions? Evidence from 9,363 meta-analyses in 534 Cochrane reviews and two simulations
 
 **Article type:** Research (methods; meta-epidemiological study).
 
@@ -14,11 +14,11 @@
 
 **Objective:** To measure how often the floor changes whether a 95% interval includes "no effect" in Cochrane meta-analyses, and which interval is closest to its nominal coverage in simulated data.
 
-**Methods:** We compared intervals with and without the floor in 9,363 meta-analyses from 534 Cochrane reviews, resampling whole reviews for uncertainty, and in two simulations with known truth (normal effects, and binary outcomes with sparse events; 3 to 20 studies).
+**Methods:** We compared intervals with and without the floor in 9,363 meta-analyses from 534 Cochrane reviews, resampling whole reviews for uncertainty, and in two simulations with known truth (normally distributed effects, and binary outcomes with rare events; 3 to 20 studies).
 
-**Results:** The floor changed the conclusion in 626 meta-analyses (6.7%; 95% confidence interval 6.0 to 7.4). This was driven by two strata where the floor acts almost mechanically: 9.9% with two studies (286 of 2,900) and 12.0% with three or more studies and between-study variance estimated as zero (284 of 2,367); in the remaining 4,096 meta-analyses it was 1.4% (post hoc). In the normal-effects simulation, unfloored HKSJ had coverage of 93.9% to 95.1%, the floored interval 94.8% to 100% (low power with few studies), and the usual interval 83% to 96%; in the binary simulation the corresponding ranges were 92.4% to 95.7%, 93.4% to 100% and 86% to 98%.
+**Results:** The floor changed the conclusion in 626 meta-analyses (6.7%; 95% confidence interval 6.0 to 7.4), that is, 626 of the 2,564 whose unfloored interval excluded no effect. The floor can only widen an interval. The change occurred in 9.9% of meta-analyses with two studies and in 12.0% of those with three or more studies and no estimated between-study variance, where the floor usually applies; in the remaining 4,096 it was 1.4% (grouping chosen after seeing results). In simulations with 3 to 20 studies, coverage of the nominal 95% interval was 92% to 96% for unfloored HKSJ, 93% to 100% for the floored interval and 83% to 98% for the usual interval. With two studies (simulated as a later addition), the floored interval covered the true value in all replications and almost never excluded no effect.
 
-**Conclusions:** In these simulated settings the floor made intervals conservative and unfloored HKSJ was closer to nominal; this does not show which interval is correct for real data. Authors should state which HKSJ variant they used.
+**Conclusions:** In these simulations the floored interval was conservative, markedly so with two or three studies. With 3 to 20 studies, unfloored HKSJ was closer to 95% coverage in 25 of 34 settings, but the floored interval was closer in 9, mostly with more studies and more heterogeneity. This does not show which interval is correct for real data. Authors should state which HKSJ variant they used.
 
 ## Introduction
 
@@ -26,15 +26,15 @@ In a random-effects meta-analysis the usual 95% confidence interval for the comb
 
 When study results agree more closely than expected, q is below 1 and HKSJ shrinks the interval; it can then be narrower than the usual interval [6,7]. A simple remedy replaces q by the larger of q and 1, so that the HKSJ interval is never narrower than the usual one with the same variance estimate; we call this the floor (the modified or ad hoc Knapp-Hartung method). Röver and colleagues recommended it, especially when few studies of varying precision contribute [8]. It is usually traced to Knapp and Hartung's work on meta-regression [9].
 
-The Cochrane Handbook (version 6.5.1) states that RevMan's default is the usual Wald-type interval, that HKSJ can give overly narrow intervals when the between-study variance is estimated as zero, and that users are prompted to use HKSJ when that estimate is above zero. It adds that HKSJ can give excessively wide intervals with two or three studies [10]. By "the Handbook text selects HKSJ" we mean the meta-analyses with three or more studies and a between-study variance estimate above zero, for which the text recommends HKSJ. It describes no floor. A 2023 presentation of the Cochrane Statistical Methods Group tabulated the floored method but did not recommend it [11].
+The Cochrane Handbook (version 6.5.1) states that RevMan's default is the usual Wald-type interval, that HKSJ can give overly narrow intervals when the between-study variance is estimated as zero, and that users are prompted to use HKSJ when that estimate is above zero. It adds that HKSJ can give excessively wide intervals with two or three studies and advises comparing methods in that case [10]. By "the Handbook text selects HKSJ" we mean the meta-analyses with three or more studies and a between-study variance estimate above zero, where, as the text describes it, RevMan prompts users to use HKSJ (with a caution about three studies). It describes no floor. A 2023 presentation of the Cochrane Statistical Methods Group tabulated the floored method but did not recommend it [11].
 
-Empirical work has shown that q is often below 1 and that HKSJ is sometimes narrower than conventional intervals [6,7,12]. In targeted searches we found no study that measured how often the floor changes the conclusion about the null across Cochrane meta-analyses of different outcome types. Our aims were to measure this and to compare the intervals' coverage in simulated data with a known truth.
+Empirical work has shown that q is often below 1 and that HKSJ is sometimes narrower than conventional intervals [6,7,12]. A weighted least squares argument lends support to never letting the HKSJ interval be narrower than the conventional one [13], and simulations with few studies have examined the modified method [14,15]. In targeted searches we found no study that measured how often the floor changes the conclusion about the null across Cochrane meta-analyses of different outcome types. Our aims were to measure this and to compare the intervals' coverage in simulated data with a known truth.
 
 ## Methods
 
 ### Design and plan
 
-This is a meta-epidemiological secondary analysis with a simulation. No reporting guideline exists for this design; we followed the topics in the guidance for meta-epidemiological methodology research of Murad and Wang, which is adapted from PRISMA [13], and list them in the Supplement. An analysis plan dated before any estimate was computed named the percentage of all eligible meta-analyses in which the floor changes the conclusion as the primary outcome; that is the primary result here. The analysis of the situation in which the Handbook text selects HKSJ was added after the results were seen and is post hoc. The simulation has its own plan, written before the first simulated data set (Supplement).
+This is a meta-epidemiological secondary analysis with a simulation. No reporting guideline exists for this design; we followed the topics in the guidance for meta-epidemiological methodology research of Murad and Wang, which is adapted from PRISMA [16], and list them in the Supplement. An analysis plan dated before any estimate was computed named the percentage of all eligible meta-analyses in which the floor changes the conclusion as the primary outcome; that is the primary result here. The analysis of the situation in which the Handbook text selects HKSJ was added after the results were seen and is post hoc. The simulation has its own plan, written before the first simulated data set (Supplement).
 
 ### Data
 
@@ -48,7 +48,7 @@ For k studies with estimates y and variances v, we estimated τ² by restricted 
 
 The Handbook does not state a single rule. For the post hoc analysis we summarised sections 10.10.4.4 and 10.10.4.5 [10] as follows:
 
-- two studies: the text advises comparing both methods (we used the Wald-type interval);
+- two or three studies: the Handbook warns that HKSJ intervals can be very wide and advises a sensitivity analysis comparing the methods. For two studies we used the Wald-type interval. For three studies we applied the two rules below; using the Wald-type interval for three studies as well is examined in the Supplement (with that reading the Handbook-selected situation has 3,374 meta-analyses and 53 changes, 1.6%);
 - three or more studies and τ² estimated as zero: the Wald-type interval;
 - three or more studies and τ² above zero: HKSJ.
 
@@ -64,11 +64,15 @@ Normal effects. We simulated meta-analyses with k = 3, 5, 10 or 20 studies and t
 
 Binary outcomes. We simulated odds ratios with k = 3, 5 or 10 studies, true τ² of the log odds ratio = 0, 0.1 or 0.4, control-group risk 0.10 or 0.02 (sparse events), unequal study sizes (20 to 400 per arm, log-uniform), a true log odds ratio of 0 (0.7 for power), 10,000 replications per setting and a fixed seed. As in the data analysis, 0.5 was added to all four cells of a study only if a cell was zero, and studies with no events (or only events) in both arms were excluded.
 
-In both we compared the Wald-type interval with REML and with DerSimonian-Laird [14] variance, and unfloored and floored HKSJ with REML variance, by coverage of the true effect. Each simulation had a written plan dated before the first simulated data set. The code of the first was checked against metafor on three small data sets (agreement to 5 × 10⁻¹²).
+In both we compared the Wald-type interval with REML and with DerSimonian-Laird [17] variance, and unfloored and floored HKSJ with REML variance, by coverage of the true effect. Each simulation had a written plan dated before the first simulated data set. The code of the first was checked against metafor on three small data sets (agreement to 5 × 10⁻¹²). Post hoc (without a separate plan), both designs were also run with k = 2, with new seeds (Table S11).
 
 ### Checks
 
-Every eligible meta-analysis was refitted in R with the metafor package [15] (Wald-type, unfloored and floored Hartung-Knapp options); the intervals agreed with ours to a relative difference of 10⁻⁶ or less in 9,360 of 9,363. The three exceptions did not change any conclusion: in CD011689 (analysis 10.11) and CD011778 (analysis 2.3) the likelihood has more than one peak and our estimate had the higher likelihood; in CD014594 (analysis 8.2) metafor stopped at a variance of 4 × 10⁻¹¹ instead of zero. Sensitivity analyses used the DerSimonian-Laird and Paule-Mandel [16] variance estimators and analyses whose stored weights matched a standard model.
+Every eligible meta-analysis was refitted in R with the metafor package [18] (Wald-type, unfloored and floored Hartung-Knapp options); the intervals agreed with ours to a relative difference of 10⁻⁶ or less in 9,360 of 9,363. The three exceptions did not change any conclusion: in CD011689 (analysis 10.11) and CD011778 (analysis 2.3) the likelihood has more than one peak and our estimate had the higher likelihood; in CD014594 (analysis 8.2) metafor stopped at a variance of 4 × 10⁻¹¹ instead of zero. Sensitivity analyses used the DerSimonian-Laird and Paule-Mandel [19] variance estimators and analyses whose stored weights matched a standard model.
+
+### Use of AI
+
+An AI system (Claude, Anthropic, through Claude Code) drafted the analysis plans, wrote and ran the analysis and simulation code, searched the literature and drafted the text, under the author's direction. No person has independently re-run the analysis.
 
 ## Results
 
@@ -92,49 +96,50 @@ The floor changed whether the interval included the null in 626 meta-analyses (6
 
 ### Why the floor acts so often when τ² is zero
 
-The reason is mechanical. A between-study variance estimate of zero means Cochran's Q is at or below its expected value of k − 1. Then q is at or below 1, and the floor acts. The floor acted in 83.9% of analyses with three or more studies and τ² estimated as zero, and in 61.2% of those with two studies. The converse also holds: choosing meta-analyses with τ² above zero keeps those where q is near or above 1, where the floor has least to do. In the Handbook-selected situation the floor acted in 51.1% and the median q was 1.00 (Table 3).
-
-{{TABLE3}}
+A between-study variance estimate of zero means Cochran's Q is at or below k − 1, so q is at or below 1 and the floor usually applies: it acted in 83.9% of analyses with three or more studies and τ² estimated as zero; across all two-study analyses it acted in 61.2%. Conversely, choosing meta-analyses with τ² above zero keeps those where q is near or above 1, where the floor has least to do. In the Handbook-selected situation it acted in 51.1% and the median q was 1.00 (Table S10).
 
 ### Post hoc: where the Handbook text selects HKSJ
 
-This situation contained 4,096 meta-analyses from 416 reviews. The floor changed the conclusion in 56 (1.4%; 95% CI 0.8 to 2.0; BCa 0.9 to 2.2), and only 33 reviews contributed any change (at most 8 in one review). Because of the mechanism above, this low figure follows largely from how the situation is defined; it is not independent evidence that the floor seldom matters. Alternative variance estimators and weight checks gave about the same figure (1.3%; Supplement). Where the floor acted the median width ratio was 1.06, and across the whole situation 1.00. The floored p-value was below 0.10 in 46 of the 56 (82%), so these changes were mostly near misses, unlike the 626 as a whole.
+This situation contained 4,096 meta-analyses from 416 reviews. The floor changed the conclusion in 56 (1.4%; 95% CI 0.8 to 2.0; BCa 0.9 to 2.2), and only 33 reviews contributed any change (at most 8 in one review). Because of how q behaves (above), this low figure follows largely from how the situation is defined; it is not independent evidence that the floor seldom matters. Alternative variance estimators and weight checks gave about the same figure (1.3%; Supplement). Where the floor acted the median width ratio was 1.06, and across the whole situation 1.00. The floored p-value was below 0.10 in 46 of the 56 (82%), so these changes were mostly near misses, unlike the 626 as a whole.
 
 Under this reading of the Handbook text, floored HKSJ and the rule disagreed about the null in 1,041 meta-analyses (11.1%), mostly because the rule uses the Wald-type interval for two studies and for τ² estimated as zero; other readings gave 7.3% to 12.6% (Supplement).
 
 ### Which meta-analyses the 6.7% applies to
 
-The 6.7% applies to all 9,363 meta-analyses refitted with REML, whatever model the review authors used. Reviews report random-effects results in some analyses and common-effect results in others. Judged by the stored study weights, the change rate was 0.8% (32 of 4,230) where the weights matched only a random-effects model, 5.7% (64 of 1,128) where they matched only a common-effect model, 14.5% (481 of 3,313) where they matched both (typically τ² near zero), and 7.1% (49 of 692) where they matched neither. The percentage is therefore not a count of published conclusions that would change.
+The 6.7% applies to all 9,363 meta-analyses refitted with REML, whatever model the review authors used. Judged by the stored study weights, the change rate was 0.8% (32 of 4,230) where the weights matched only a random-effects model, 5.7% (64 of 1,128) where they matched only a common-effect model, 14.5% (481 of 3,313) where they matched both (typically τ² near zero), and 7.1% (49 of 692) where they matched neither. The low figure for random-effects-only weights largely reflects that such analyses have τ² above zero. The percentage is therefore not a count of published conclusions that would change.
 
 ### Simulations
 
-With normal effects (Table 4), unfloored HKSJ had coverage between 93.9% and 95.1% in all 16 settings (Monte Carlo standard error 0.2 percentage points or less). The Wald-type interval under-covered when τ² was above zero and studies were few: 85.9% with REML and 86.2% with DerSimonian-Laird for 3 studies and τ² of 0.2. The floored interval over-covered, most with few studies (100% with 3 studies and τ² of 0); with 3 studies its power against an effect of 0.3 was 0.7% to 4.3%, against 7.7% to 20.4% for unfloored HKSJ.
+With normal effects (Table 3), unfloored HKSJ had coverage between 93.9% and 95.1% in all 16 settings (Monte Carlo standard error 0.2 percentage points or less). The Wald-type interval under-covered when τ² was above zero and studies were few: 85.9% with REML and 86.2% with DerSimonian-Laird for 3 studies and τ² of 0.2. The floored interval over-covered, most with few studies (100% with 3 studies and τ² of 0); with 3 studies its power against an effect of 0.3 was 0.7% to 4.3%, against 7.7% to 20.4% for unfloored HKSJ.
 
-With binary outcomes and sparse events (Table S9), unfloored HKSJ had coverage between 92.4% and 95.7% (lowest, 92.4%, with 10 studies and τ² of 0.4). The floored interval had coverage of 93.4% to 100%, and 99.1% or more with a control risk of 0.02 and τ² up to 0.1. The Wald-type interval over-covered with the sparse risk of 0.02 (up to 98.4%) and under-covered with a risk of 0.10 and few studies (86.1% with REML for 3 studies and τ² of 0.4).
+With binary outcomes and sparse events (Table S9), unfloored HKSJ had coverage between 92.4% and 95.7% (lowest, 92.4%, with 10 studies and τ² of 0.4). The floored interval had coverage of 93.4% to 100%, and 99.1% or more with a control risk of 0.02 and τ² up to 0.1. With a control risk of 0.02 the Wald-type interval over-covered when τ² was 0.1 or less (up to 98.4%) and was at or below nominal when τ² was 0.4 (down to 92.5%); with a risk of 0.10 it under-covered with few studies and heterogeneity (86.1% with REML for 3 studies and τ² of 0.4).
+
+With two studies (post hoc; Table S11), unfloored HKSJ had coverage of 94.3% to 95.3% with normal effects and 93.1% to 95.9% with binary outcomes, and the Wald-type interval 77.8% to 96.1% and 84.5% to 98.6%. The floored interval covered the true value in 100.0% of replications in all ten settings and excluded no effect in at most 0.03% of replications when there was an effect, against 6.5% to 15.2% for unfloored HKSJ. About one binary replication in five was discarded at a control risk of 0.02 because fewer than two studies were usable.
 
 {{TABLE4}}
 
 ## Discussion
 
-The floor changed whether the 95% interval included the null in 6.7% of these Cochrane meta-analyses, about one in ten with two studies or with τ² estimated as zero. The low figure of 1.4% where the Handbook text selects HKSJ is largely a consequence of the Handbook rule, which keeps analyses with q near or above 1. In both simulations the floor was conservative, with coverage above nominal and low power with few studies, whereas unfloored HKSJ was at most 2.6 percentage points below nominal. An analyst who applies unfloored HKSJ would reach a different conclusion about the null from a floored analysis in about 1 in 15 of the 9,363 meta-analyses refitted here, but only in about 1 in 130 (0.8%) of those where the review authors' stored weights matched only a random-effects model. Authors and software should say which variant was used.
+The floor changed whether the 95% interval included the null in 6.7% of these Cochrane meta-analyses, about one in ten with two studies or with τ² estimated as zero. The low figure of 1.4% where the Handbook text selects HKSJ is largely a consequence of the Handbook rule, which keeps analyses with q near or above 1. In both simulations the floored interval was mostly above nominal coverage, with low power when studies were few. With 3 to 20 studies, unfloored HKSJ was at most 2.6 percentage points below nominal and was closer to 95% in 25 of 34 settings; the floored interval was closer in 9, all with five or more studies. Across all 9,363, the floor removed about one in four (626 of 2,564) of the exclusions of the null found with unfloored HKSJ. How much this matters for published conclusions depends on the model the review authors used (Results). The floor has also been defended on theoretical grounds [13], which our simulations do not address. Authors and software should say which variant was used.
 
 These findings add a count of conclusion changes and a small simulation to what is known: that HKSJ is sometimes narrower than the usual interval is established [6,7,12], and the floor is an existing proposal [8].
 
 ### Limitations
 
 - The simulations show which interval is closer to nominal coverage in the stated settings (normal effects, or binary data with equal arms and fixed control risk). They do not show which interval is correct for real data with other features, and a conclusion about the null says nothing about clinical importance.
-- The 6.7% is driven by two strata where the floor acts almost mechanically (two studies, and τ² estimated as zero); elsewhere it is about 1%. The 1.4% is partly a consequence of defining that stratum by τ² above zero.
+- The 6.7% is driven by two strata where the floor usually applies (two studies, and τ² estimated as zero); elsewhere it is about 1%. The 1.4% is partly a consequence of defining that stratum by τ² above zero.
 - The 595 review files are not a documented or random sample of the Cochrane Library, so percentages describe this collection and the intervals are descriptive. [OWNER TO CONFIRM: provenance and selection of the files.]
 - The Handbook-selected situation is our summary of the text, defined after the results were seen. What RevMan's software calculates was not tested. With few studies the τ² estimate is imprecise, so membership of that situation is uncertain.
-- The author maintains the collection, is an editor of the journal and wrote an earlier article on the same collection that used a data loader later found faulty [17]. Whether the present data are clean rests on checks by the author only.
+- The author maintains the collection, is an editor of the journal and wrote an earlier article on the same collection that used a data loader later found faulty [20]. Whether the present data are clean rests on checks by the author only.
 - Study data were taken as stored and not compared with trial reports. Stored weights could not be reproduced by a standard model for 692 meta-analyses (7%); the main results hold without them.
-- No second person has re-run the code or checked the numbers, and no statistician other than the author has reviewed the methods. Steps for this are supplied.
+- No second person has re-run the code or checked the numbers, and no statistician other than the author has reviewed the methods.
+- Prediction intervals, meta-regression and Bayesian methods were not studied.
 
 ## Declarations
 
 **Funding:** [OWNER TO CONFIRM: funding, or "No specific funding was received."]
 
-**Competing interests:** The sole author is an editor of the journal to which this article is submitted and [OWNER TO CONFIRM] maintains the collection analysed here. The author also wrote an earlier article on the same collection [17], which used a data loader that was later found to misread some analyses; [OWNER TO CONFIRM: status of any correction]. The article is to be handled by an independent editor outside the editorial team, with outside peer review [OWNER TO CONFIRM: arrangement]. [OWNER TO CONFIRM: any other interests.]
+**Competing interests:** The sole author is an editor of the journal to which this article is submitted and [OWNER TO CONFIRM] maintains the collection analysed here. The author also wrote an earlier article on the same collection [20], which used a data loader that was later found to misread some analyses; [OWNER TO CONFIRM: status of any correction]. The article is to be handled by an independent editor outside the editorial team, with outside peer review [OWNER TO CONFIRM: arrangement]. [OWNER TO CONFIRM: any other interests.]
 
 **Ethics approval and consent:** The study used aggregate data from published reviews; no individual participant data were used and ethics approval was not sought [OWNER TO CONFIRM]. Consent for publication: not applicable.
 
@@ -164,8 +169,11 @@ These findings add a count of conclusion changes and a small simulation to what 
 10. Deeks JJ, Higgins JPT, Altman DG, McKenzie JE, Veroniki AA, Simmonds M, editors. Chapter 10: Analysing data and undertaking meta-analyses [last updated November 2026]. In: Higgins JPT, Thomas J, Chandler J, Cumpston M, Li T, Page MJ, et al., editors. Cochrane Handbook for Systematic Reviews of Interventions, version 6.5.1. Cochrane; 2026. https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10 (accessed 10 December 2026).
 11. Veroniki AA. Changes to RevMan in terms of random-effects methods [presentation, Cochrane Statistical Methods Group]. 2023. https://methods.cochrane.org/statistics/sites/methods.cochrane.org.statistics/files/uploads/2023_colloquium_smgmeeting/smg-re-updates-v2.pdf (accessed 10 December 2026).
 12. Siemens W, Meerpohl JJ, Rohe MS, Buroh S, Schwarzer G, Becker G. Reevaluation of statistically significant meta-analyses in advanced cancer patients using the Hartung-Knapp method and prediction intervals: a methodological study. Res Synth Methods. 2022;13:330-341. doi:10.1002/jrsm.1543. PMID: 34932271.
-13. Murad MH, Wang Z. Guidelines for reporting meta-epidemiological methodology research. Evid Based Med. 2017;22:139-142. doi:10.1136/ebmed-2017-110713. PMID: 28701372.
-14. DerSimonian R, Laird N. Meta-analysis in clinical trials. Control Clin Trials. 1986;7:177-188. doi:10.1016/0197-2456(86)90046-2. PMID: 3802833.
-15. Viechtbauer W. Conducting meta-analyses in R with the metafor package. J Stat Softw. 2010;36(3):1-48. doi:10.18637/jss.v036.i03.
-16. Paule RC, Mandel J. Consensus values and weighting factors. J Res Natl Bur Stand. 1982;87:377-385. doi:10.6028/jres.087.022. PMID: 34566088.
-17. Ahmad M. Modern random-effects methods change the significance judgement of Cochrane pairwise meta-analyses in 8.2% of cases. Synthēsis. 2026;2(6). https://synthesis-medicine.org/index.php/journal/article/view/cochrane-modern-re (accessed 10 December 2026).
+13. van Aert RCM, Jackson D. A new justification of the Hartung-Knapp method for random-effects meta-analysis based on weighted least squares regression. Res Synth Methods. 2019;10:515-527. doi:10.1002/jrsm.1356. PMID: 31111673.
+14. Mathes T, Kuss O. A comparison of methods for meta-analysis of a small number of studies with binary outcomes. Res Synth Methods. 2018;9:366-381. doi:10.1002/jrsm.1296. PMID: 29573180.
+15. Seide SE, Röver C, Friede T. Likelihood-based random-effects meta-analysis with few studies: empirical and simulation studies. BMC Med Res Methodol. 2019;19:16. doi:10.1186/s12874-018-0618-3. PMID: 30634920.
+16. Murad MH, Wang Z. Guidelines for reporting meta-epidemiological methodology research. Evid Based Med. 2017;22:139-142. doi:10.1136/ebmed-2017-110713. PMID: 28701372.
+17. DerSimonian R, Laird N. Meta-analysis in clinical trials. Control Clin Trials. 1986;7:177-188. doi:10.1016/0197-2456(86)90046-2. PMID: 3802833.
+18. Viechtbauer W. Conducting meta-analyses in R with the metafor package. J Stat Softw. 2010;36(3):1-48. doi:10.18637/jss.v036.i03.
+19. Paule RC, Mandel J. Consensus values and weighting factors. J Res Natl Bur Stand. 1982;87:377-385. doi:10.6028/jres.087.022. PMID: 34566088.
+20. Ahmad M. Modern random-effects methods change the significance judgement of Cochrane pairwise meta-analyses in 8.2% of cases. Synthēsis. 2026;2(6). https://synthesis-medicine.org/index.php/journal/article/view/cochrane-modern-re (accessed 10 December 2026).

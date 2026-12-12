@@ -5,7 +5,7 @@ Nothing here is peer reviewed or accepted. All drafting and review so far was by
 "[OWNER TO CONFIRM]" marks facts only the owner can supply. Cochrane study-level data are never included.
 
 ## 15-hksj-floor
-- **Status:** REVISED; closed as a short methods note unless independently re-run
-- **Done:** Analysis, simulations, number check (93/93).
-- **Open:** Human steps in HUMAN_STEPS.md. The older atlas README/dashboard claim that the Cochrane Handbook uses the HKSJ floor is not supported by the sources this paper quotes: do not repeat it.
+- **Status:** REVISED 12 Dec; AI review: minor revision in all three roles, no blocking items
+- **Done:** Fixes a scrambled supplement table, adds a post hoc two-study simulation; 90/90 and 332 checks, 0 failures.
+- **Open:** Owner facts; editorial-role wording; Cochrane data licence wording must match paper 21; nobody has re-run it by hand; archive with DOI.
 

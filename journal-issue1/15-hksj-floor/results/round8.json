@@ -1,0 +1,29 @@
+{
+ "regime_k4": {
+  "n": 3374,
+  "changes": 53,
+  "changes_pct": 1.5708358032009484
+ },
+ "random_weights": {
+  "n": 4230,
+  "tau_pos_n": 3957,
+  "tau_pos_changes": 32,
+  "tau_zero_n": 273,
+  "tau_zero_changes": 0
+ },
+ "coverage_closer": {
+  "settings": 34,
+  "unfloored": 25,
+  "floored": 9,
+  "normal_settings": 16,
+  "normal_floored": 5,
+  "binary_settings": 18,
+  "binary_floored": 4,
+  "floored_closer_min_k": 5,
+  "unfloored_max_shortfall": 2.5999999999999943,
+  "unfloored_min": 92.4,
+  "unfloored_max": 95.72,
+  "floored_min": 93.42,
+  "floored_max": 100.0
+ }
+}
