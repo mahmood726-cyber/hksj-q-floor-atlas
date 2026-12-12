@@ -1,5 +1,7 @@
 # When the Q-floor matters: HKSJ precision overstatement at Pairwise70 scale
 
+> **Correction (12 December 2026):** an earlier version said the Cochrane Handbook and RevMan require the floor and that HKSJ is RevMan's default. Both were wrong. Background and Conclusion are reworded below; no numbers changed.
+
 **Authors:** [STUDENT REWRITER, first author]¹; Mahmood Ahmad²,³ (middle); [SUPERVISING FACULTY, last/senior author]¹.
 
 **Affiliations:**
@@ -16,7 +18,7 @@
 
 ---
 
-**Background.** The Hartung-Knapp-Sidik-Jonkman (HKSJ) confidence-interval adjustment is the RevMan-2025 default for random-effects meta-analyses with small k.¹,² Cochrane Handbook v6.5 §10.10.4.3 and advanced-stats convention require a `max(1, Q/(k−1))` floor on the HKSJ variance multiplier: when `Q ≤ k−1` — equivalently `I² = 0` — the un-floored HKSJ standard error narrows below the REML+Wald SE. Authors and software that omit the floor systematically overstate precision.
+**Background.** The Hartung-Knapp-Sidik-Jonkman (HKSJ) confidence-interval adjustment is one option for random-effects meta-analyses.¹,² The Cochrane Handbook (version 6.5.1, chapter 10) says RevMan's default interval is Wald-type and describes no floor.³ An optional modification puts a `max(1, Q/(k−1))` floor on the HKSJ variance multiplier: when `Q ≤ k−1` — equivalently `I² = 0` — the un-floored HKSJ standard error narrows below the REML+Wald SE. In that case the floored interval is wider than the un-floored one.
 
 **Methods.** We audited the entire Pairwise70 Cochrane CDSR corpus (n = 6,386 MAs) via cochrane-modern-re's pre-pooled outputs (REML τ², HKSJ with floor; input parquet SHA-256 pinned in the pre-registered spec).³ For every MA with `I² = 0` and `k ≥ 2` (D₁ = 3,677; 57.6% of corpus) we recomputed the un-floored HKSJ CI via an independent metafor pass with the floor block removed. For each MA we derived the CI-width ratio (floored ÷ un-floored) and a significance-loss flag. The Q=0 subset (n=141; 3.8% of D₁), where the un-floored SE is exactly zero, is reported separately because the ratio is unbounded.
 
@@ -24,7 +26,7 @@
 
 **Limitations.** v0.1 establishes prevalence and per-MA impact under our own re-pooling; we do not claim any specific published Cochrane CI is incorrect (published-CI matching is v0.2). Pairwise only; NMAs out of scope. Sensitivity to PM and Sidik-Jonkman τ² estimators is v0.2.
 
-**Conclusion.** The HKSJ Q-floor is not a niche correction. It applies to 57.6% of the Cochrane CDSR; on the well-defined subset, omitting it overstates precision by a median factor of 3.64× and flips significance for ~1 in 6 MAs. RevMan-2025 already requires it; legacy R/Stata HKSJ code without the floor systematically inflates apparent confidence.
+**Conclusion.** The HKSJ Q-floor is not a niche correction. It applies to 57.6% of the Cochrane CDSR; on the well-defined subset, the floored interval is wider by a median factor of 3.64× and loses significance for ~1 in 6 MAs. It is not required by the Cochrane Handbook or RevMan, and these results do not show which interval is correct.
 
 ---
 
@@ -32,7 +34,7 @@
 
 1. Hartung J, Knapp G. A refined method for the meta-analysis of controlled clinical trials with binary outcome. *Stat Med.* 2001;20(24):3875–3889. doi:10.1002/sim.1009
 2. IntHout J, Ioannidis JPA, Borm GF. The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method. *BMC Med Res Methodol.* 2014;14:25. doi:10.1186/1471-2288-14-25
-3. Higgins JPT, Thomas J, Chandler J, Cumpston M, Li T, Page MJ, Welch VA, editors. *Cochrane Handbook for Systematic Reviews of Interventions*. Version 6.5 (updated August 2024). Cochrane; 2024. §10.10.4.3.
+3. Higgins JPT, Thomas J, Chandler J, Cumpston M, Li T, Page MJ, Welch VA, editors. *Cochrane Handbook for Systematic Reviews of Interventions*. Version 6.5.1. Cochrane; 2026. Chapter 10.
 
 ---
 

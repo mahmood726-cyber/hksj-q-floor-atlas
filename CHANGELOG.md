@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased] - 2026-12-12
+
+- Corrected wording: the HKSJ Q-floor is not required by the Cochrane Handbook or RevMan (README, dashboard, paper drafts, Amendment 2). No numbers changed.
+
 ## [0.1.0] - 2026-05-12
 
 ### Headline

@@ -1,5 +1,11 @@
 # Amendments to spec.md
 
+## Amendment 2 — Handbook statement in spec.md was wrong (2026-12-12)
+
+spec.md says that "advanced-stats.md and Cochrane Handbook v6.5 §10.10.4.3 (Nov 2024) require applying `max(1, Q/(k−1))` as a floor", and limits editorial recommendations to "Cochrane Handbook v6.5 and RevMan-2025 already specify the floor." Neither is supported. The Handbook chapter 10 page (version 6.5.1, read 9-10 December 2026) describes no floor and says RevMan's default summary interval is Wald-type. Sources: `journal-issue1/15-hksj-floor/results/web_sources/web_sources.md`.
+
+spec.md is left unedited as the pre-registered record. No definition, computation or number changes. The floor is treated as an optional modification.
+
 ## Amendment 1 — Q=0 subset handling (2026-05-12)
 
 **Trigger:** Empirical finding from Task 17 full D₁ compute (commit `00f72b0`).

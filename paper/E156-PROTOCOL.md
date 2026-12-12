@@ -12,5 +12,5 @@ S2: cochrane-modern-re's SHA-pinned REML outputs covered all 6,386 Pairwise70 MA
 S3: Every MA with I²=0 and k≥2 (D₁=3,677; 57.6%) had un-floored HKSJ CIs recomputed via independent metafor; CI-width ratio and significance-loss were derived.
 S4: On the well-defined D₁ᵃ subset (Q>0, n=3,536) the median CI-width ratio was 3.64× (IQR 1.60–10.56; 95th pct 57.4×); significance was lost in 17.08% of MAs.
 S5: Ratio ≥ 1 and no sig-gain held for all D₁ᵃ MAs; D₁ᵇ (Q=0, n=141) lost significance in 24.8% with unbounded ratio.
-S6: The floor applies to a majority of the corpus, triples CI widths at the median, and is mandated by RevMan-2025; omitting it is not a minor oversight.
+S6: The floor applies to a majority of the corpus and triples CI widths at the median, but it is optional: neither the Cochrane Handbook nor RevMan requires it.
 S7: v0.1 establishes prevalence under re-pooling only; matched-to-published CI audit and PM/SJ sensitivity are deferred to v0.2.
