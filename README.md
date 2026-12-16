@@ -15,3 +15,13 @@ Across the I²=0 subset of Pairwise70 (~3,500 MAs where `Q ≤ k−1` and HKSJ-n
 ## License
 
 MIT.
+
+<!-- journal-issue1:start -->
+## Journal paper(s) from this project
+
+This project has journal paper work in [journal-issue1/](journal-issue1/README.md). Read it before starting new analysis or writing. Nothing is peer reviewed or accepted. Status on 16 December 2026:
+
+- `15-hksj-floor`: REVISED 12 Dec; AI review: minor revision in all three roles, no blocking items
+
+Portfolio target: 40 papers at PMC flagship quality.
+<!-- journal-issue1:end -->
