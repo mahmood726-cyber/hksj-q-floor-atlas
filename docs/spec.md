@@ -1,3 +1,5 @@
+> **Correction notice (17 December 2026).** Where this historical document says the Cochrane Handbook or RevMan requires the HKSJ Q-floor, it is wrong: the floor is an optional modification. See Amendment 2 in `docs/AMENDMENTS.md`.
+
 <!-- sentinel:skip-file — this document contains absolute local paths
      as descriptive content (data locations, project layouts, release
      checklists), not application configuration. Same legitimate-paths-

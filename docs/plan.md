@@ -1,3 +1,5 @@
+> **Correction notice (17 December 2026).** Where this historical document says the Cochrane Handbook or RevMan requires the HKSJ Q-floor, it is wrong: the floor is an optional modification. See Amendment 2 in `docs/AMENDMENTS.md`.
+
 <!-- sentinel:skip-file — implementation plan with descriptive local paths -->
 # HKSJ Q-Floor Atlas — Implementation Plan
 
