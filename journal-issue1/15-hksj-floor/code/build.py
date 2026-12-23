@@ -58,9 +58,13 @@ def tables():
         ("Generic inverse variance", S["by_dtype"]["giv"]),
         ("Between-study variance zero", S["tau2_zero_subset"]),
         ("Between-study variance above zero", S["tau2_pos_subset"])]
+    # one interval per quantity: two studies takes the bootstrap interval shown in Table 2
+    two = json.loads((ROOT / "results" / "round5.json").read_text(encoding="utf-8"))["table2"][2]
+    assert (two["n"], two["changes"]) == (S["by_k"]["2"]["n"], S["by_k"]["2"]["changes_n"])
+    groups = [(g, dict(b, changes_ci=two["ci"]) if g == "2 studies" else b) for g, b in groups]
     rows = [[g, f"{b['n']:,}", np_(b, "binds"), ratio(b), np_(b, "narrower_than_wald"),
              np_(b, "changes"), f"{b['changes_ci'][0]:.1f}–{b['changes_ci'][1]:.1f}"] for g, b in groups]
-    t2 = ("**Table S1.** How often the floor acts, how much it widens the interval, and the primary outcome. "
+    t2 = ("**Table S3.** How often the floor acts, how much it widens the interval, and the primary outcome. "
           "Width ratio: floored ÷ unfloored width, median (IQR), where q < 1. Primary outcome: the floor removes "
           "exclusion of the null; 95% CI from resampling reviews.\n\n"
           + table(["Group", "n", "Floor acts, n (%)", "Width ratio", "Unfloored narrower than Wald, n (%)",
@@ -69,7 +73,7 @@ def tables():
     rows = [[g, f"{b['n']:,}", np_(b, "sig_un"), np_(b, "sig_fl"), np_(b, "sig_wald"), np_(b, "sig_hb"),
              np_(b, "fl_vs_hb")] for g, b in groups[:5] + [
         ("Handbook selects HKSJ", S["handbook_hksj"]), ("Handbook selects Wald-type", S["handbook_wald"])]]
-    t3 = ("**Table S2.** Meta-analyses whose 95% interval excludes the null, by method, n (%).\n\n"
+    t3 = ("**Table S4.** Meta-analyses whose 95% interval excludes the null, by method, n (%).\n\n"
           + table(["Group", "n", "HKSJ unfloored", "HKSJ floored", "Wald-type", "Handbook rule",
                    "Floored and Handbook disagree"], rows))
 
@@ -80,13 +84,13 @@ def tables():
                      ("fl_vs_hb", "Floored and Handbook disagree")):
         rows.append([lab, f"{p[key + '_pct']:.1f}", pct(r[key + "_any_n"], r["reviews"]),
                      f"{r[key + '_mean_within_pct']:.1f}", pct(f[key + "_n"], f["n"])])
-    t5 = ("**Table S4.** The same results per meta-analysis and per review.\n\n"
+    t5 = ("**Table S6.** The same results per meta-analysis and per review.\n\n"
           + table(["Measure", f"Per meta-analysis, % (n = {p['n']:,})", "Reviews with at least one, n (%)",
                    "Mean within-review %", "One analysis per review, n (%)"], rows))
 
     rows = [[k, f"{b['n']:,}", f"{b['binds_pct']:.1f}", ratio(b), f"{b['narrower_than_wald_pct']:.1f}",
              np_(b, "changes"), f"{b['fl_vs_hb_pct']:.1f}"] for k, b in S["sensitivity"].items()]
-    t6 = ("**Table S5.** Sensitivity analyses.\n\n"
+    t6 = ("**Table S7.** Sensitivity analyses.\n\n"
           + table(["Analysis", "n", "Floor acts, %", "Width ratio, median (IQR)",
                    "Unfloored narrower than Wald, %", "Primary outcome, n (%)",
                    "Floored and Handbook disagree, %"], rows))
@@ -106,20 +110,20 @@ def tables():
     rows = [[lab, jv, f"{ours[g]:.1f}", f"{R[k]['pos' if g == 'g1_or_5' else g]:.1f}"]
             for lab, jv, ours, k, g in spec]
     assert (R["k3_n"], R["k2_n"]) == (j3["n"], j2["n"]), (R["k3_n"], R["k2_n"])
-    t7 = ("**Table S6.** Comparison with Jackson et al. [7] (first binary meta-analysis per review, odds ratio, "
+    t7 = ("**Table S8.** Comparison with Jackson et al. [7] (first binary meta-analysis per review, odds ratio, "
           f"REML), % of meta-analyses. Three or more studies: Jackson n = 1,376, present study n = {j3['n']}. "
           f"Two studies: n = 602 and {j2['n']}. Jackson's groups 7 and 8 are combined. Last column: the present "
           "analyses refitted with metafor at its default convergence setting.\n\n"
           + table(["Group", "Jackson 2017", "Present study", "Present study, metafor default"], rows))
     ex, rc4 = S["review_additions"], json.loads((ROOT / "results" / "review_check.json").read_text(encoding="utf-8"))
     n = p["n"]
-    conv = [("HKSJ for all two-study analyses; otherwise as the main rule", ex["fl_vs_hb_hksj_for_two_n"]),
-            ("Main rule: Wald-type for two studies; HKSJ if variance above zero and three or more studies", p["fl_vs_hb_n"]),
-            ("Main rule, with the zero-variance call made at metafor default tolerance", rc4["floored_vs_handbook_default"]),
+    conv = [("HKSJ for all two-study analyses; otherwise as the Handbook rule", ex["fl_vs_hb_hksj_for_two_n"]),
+            ("Handbook rule (Figure 1 of the Technical Supplement [11]): Wald-type for two studies or a zero variance; HKSJ if variance above zero and three or more studies", p["fl_vs_hb_n"]),
+            ("Handbook rule, with the zero-variance call made at metafor default tolerance", rc4["floored_vs_handbook_default"]),
             ("Wald-type for two and three studies; HKSJ if variance above zero and four or more", ex["fl_vs_hb_wald_for_three_n"])]
     rows = [[lab, pct(v, n)] for lab, v in conv]
-    t4 = ("**Table S3.** Disagreement about the null between floored HKSJ and the Handbook rule under four conventions "
-          f"for turning the Handbook text into one interval per analysis, n (%) of {n:,}.\n\n"
+    t4 = ("**Table S5.** Disagreement about the null between floored HKSJ and the Handbook rule under four conventions "
+          f"of choosing one interval per analysis, n (%) of {n:,}.\n\n"
           + table(["Convention", "Disagree, n (%)"], rows))
     R5 = json.loads((ROOT / "results" / "round5.json").read_text(encoding="utf-8"))
     rows = []
@@ -145,16 +149,16 @@ def tables():
         srows.append([f"REML, {lab} studies", f"{v['n']:,}", f"{v['binds_pct']:.1f}", "", f"{v['changes']} ({v['changes_pct']:.1f})", ""])
     for lab, v in R5["reml_by_dtype"].items():
         srows.append([f"REML, {lab} data", f"{v['n']:,}", "", "", f"{v['changes']} ({v['changes_pct']:.1f})", ""])
-    t_s7 = ("**Table S7.** Handbook-selected situation (variance above zero, three or more studies): sensitivity of the number of "
+    t_s7 = ("**Table S1.** Handbook-selected situation (variance above zero, three or more studies): sensitivity of the number of "
             "meta-analyses and of the change in conclusion to the variance estimator, to the convergence tolerance, to stored weights, "
-            "to number of studies and to data type.\n\n"
+            "to number of studies and to data type. The Paule-Mandel row is zero by construction (see text) and is not a robustness result.\n\n"
             + table(["Analysis", "n", "Floor acts, %", "Width ratio, median (IQR)", "Changed, n (%)", "95% CI"], srows))
     R6 = json.loads((ROOT / "results" / "round6.json").read_text(encoding="utf-8"))
     names = {"all": "All meta-analyses", "regime": "Handbook text selects HKSJ (variance above zero, 3 or more studies)",
              "two": "Two studies", "tau0_k3": "3 or more studies, variance estimated as zero"}
     qrows = [[names[k], f"{v['n']:,}", f"{v['q25']:.2f} / {v['q50']:.2f} / {v['q75']:.2f}", f"{v['pct_below_1']:.1f}", f"{v['pct_below_0.5']:.1f}"]
              for k, v in R6["q_by_situation"].items()]
-    m3 = ("**Table S10.** The scale factor q by situation. The floor acts when q is below 1. Quartiles of q (25th / 50th / 75th), "
+    m3 = ("**Table S2.** The scale factor q by situation. The floor acts when q is below 1. Quartiles of q (25th / 50th / 75th), "
           "percentage with q below 1 and below 0.5.\n\n"
           + table(["Situation", "n", "q quartiles", "q below 1, %", "q below 0.5, %"], qrows))
     sim = pd.read_csv(ROOT / "results" / "simulation.csv")
@@ -169,7 +173,7 @@ def tables():
     prow = [[int(r.k), f"{r.tau2:g}", f"{r.wald_reml:.1f}", f"{r.wald_dl:.1f}", f"{r.hksj_unfloored:.1f}", f"{r.hksj_floored:.1f}",
              f"{w.hksj_unfloored:.2f}", f"{w.hksj_floored:.2f}", f"{x.pct_q_below_1:.1f}", f"{x.pct_tau2_zero:.1f}"]
             for r, w, x in zip(pw.itertuples(), wdt.itertuples(), ex.itertuples())]
-    t_s8 = ("**Table S8.** Simulation: power (% rejecting a null effect when the true effect is 0.3), median interval width relative to the "
+    t_s8 = ("**Table S9.** Simulation: power (% rejecting a null effect when the true effect is 0.3), median interval width relative to the "
             "Wald-type REML interval, and the percentage of replications with q below 1 and with estimated τ² equal to zero.\n\n"
             + table(["Studies", "True τ²", "Power: Wald REML", "Power: Wald DL", "Power: HKSJ unfloored", "Power: HKSJ floored",
                      "Width: HKSJ unfloored", "Width: HKSJ floored", "q below 1, %", "τ² estimated zero, %"], prow))
@@ -180,7 +184,7 @@ def tables():
     r9 = [[f"{r.p0:g}", int(r.k), f"{r.tau2:g}", f"{r.wald_reml:.1f}", f"{r.wald_dl:.1f}", f"{r.hksj_unfloored:.1f}", f"{r.hksj_floored:.1f}",
            f"{w.hksj_unfloored:.1f}", f"{w.hksj_floored:.1f}", f"{x.pct_zero_cell:.0f}", f"{x.pct_discarded:.1f}"]
           for r, w, x in zip(c2.itertuples(), p2.itertuples(), z2.itertuples())]
-    t_s9 = ("**Table S9.** Binary-outcome simulation (log odds ratio; unequal study sizes): coverage (%) of the 95% interval for the true effect, "
+    t_s9 = ("**Table S10.** Binary-outcome simulation (log odds ratio; unequal study sizes): coverage (%) of the 95% interval for the true effect, "
             "power (%) against a true log odds ratio of 0.7, percentage of replications with a zero cell (0.5 added) and percentage discarded "
             "(fewer than two usable studies). 10,000 replications per row; Monte Carlo standard error 0.4 percentage points or less.\n\n"
             + table(["Control risk", "Studies", "True τ²", "Cov: Wald REML", "Cov: Wald DL", "Cov: HKSJ unfloored", "Cov: HKSJ floored",
@@ -194,8 +198,24 @@ def tables():
     t_s11 = ("**Table S11.** Simulations with two studies (post hoc): coverage (%) of the 95% interval and power (%; true effect 0.3 for normal effects, "
              "true log odds ratio 0.7 for binary outcomes). 10,000 replications per row; replications with fewer than two usable studies discarded.\n\n"
              + table(["Design", "Control risk", "True τ²", "Cov: Wald REML", "Cov: Wald DL", "Cov: HKSJ unfloored", "Cov: HKSJ floored", "Power: unfloored", "Power: floored"], r11))
+    ub = pd.read_csv(ROOT / "results" / "simulation_unbalanced.csv")
+    cu = ub.pivot_table(index=["k", "tau2"], columns="method", values="coverage").reset_index()
+    pu = ub.pivot_table(index=["k", "tau2"], columns="method", values="power").reset_index()
+    r12 = [[int(r.k), f"{r.tau2:g}", f"{r.wald_reml:.1f}", f"{r.wald_dl:.1f}", f"{r.hksj_unfloored:.1f}", f"{r.hksj_floored:.1f}",
+            f"{w.hksj_unfloored:.1f}", f"{w.hksj_floored:.1f}"] for r, w in zip(cu.itertuples(), pu.itertuples())]
+    t_s12 = ("**Table S12.** One large study among small ones (post hoc): coverage (%) of the 95% interval and power (%; true effect 0.3). "
+             "10,000 replications per row.\n\n"
+             + table(["Studies", "True τ²", "Cov: Wald REML", "Cov: Wald DL", "Cov: HKSJ unfloored", "Cov: HKSJ floored", "Power: unfloored", "Power: floored"], r12))
+    rl = pd.read_csv(ROOT / "results" / "simulation_rule.csv").fillna({"p0": 0})
+    r13 = [[r.design, "not applicable" if r.p0 == 0 else f"{r.p0:g}", int(r.k), f"{r.tau2:g}", f"{r.coverage:.1f}", f"{r.power:.1f}", f"{r.pct_wald_used:.1f}"]
+           for r in rl.sort_values(["design", "p0", "k", "tau2"], ascending=[False, True, True, True]).itertuples()]
+    t_s13 = ("**Table S13.** RevMan's decision rule from Figure 1 of the Technical Supplement [11] (post hoc; plan SIMULATION_PLAN_4.md, written before the run): "
+             "Wald-type interval with REML variance if the estimated variance is zero or there are two studies, otherwise unfloored HKSJ. Same simulated data sets as "
+             "Tables 3 and S10 (same seeds); coverage (%) of the 95% interval for the true effect, power (%; true effect 0.3 for normal effects, true log odds ratio 0.7 "
+             "for binary outcomes) and percentage of replications in which the rule used the Wald-type interval. 10,000 replications per row.\n\n"
+             + table(["Design", "Control risk", "Studies", "True τ²", "Coverage", "Power", "Wald-type used, %"], r13))
     main = {"TABLE1": t1, "TABLE2": m2, "TABLE4": m4}
-    supp = {"S11": t_s11, "S10": m3, "S9": t_s9, "S8": t_s8, "S1": t2, "S2": t3, "S3": t4, "S4": t5, "S5": t6, "S6": t7, "S7": t_s7}
+    supp = {"S13": t_s13, "S12": t_s12, "S11": t_s11, "S10": m3, "S9": t_s9, "S8": t_s8, "S1": t2, "S2": t3, "S3": t4, "S4": t5, "S5": t6, "S6": t7, "S7": t_s7}
     return main, supp
 
 

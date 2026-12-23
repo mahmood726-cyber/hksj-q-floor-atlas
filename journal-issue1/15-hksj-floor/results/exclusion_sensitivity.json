@@ -1,0 +1,27 @@
+{
+  "latest_version_n": 21100,
+  "no_single_overall_estimate_n": 5542,
+  "oe_data_n": 4,
+  "oe_data_and_overall_pooled_n": 2,
+  "main": {
+    "n": 9363,
+    "reviews": 534,
+    "sig_un": 2564,
+    "changes": 626,
+    "changes_pct": 6.69
+  },
+  "excluded_no_single_estimate": {
+    "n": 3264,
+    "reviews": 287,
+    "sig_un": 1049,
+    "changes": 268,
+    "changes_pct": 8.21
+  },
+  "combined": {
+    "n": 12627,
+    "reviews": 567,
+    "sig_un": 3613,
+    "changes": 894,
+    "changes_pct": 7.08
+  }
+}

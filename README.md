@@ -21,7 +21,7 @@ MIT.
 
 This project has journal paper work in [journal-issue1/](journal-issue1/README.md). Read it before starting new analysis or writing. Nothing is peer reviewed or accepted. Status on 16 December 2026:
 
-- `15-hksj-floor`: REVISED 12 Dec; AI review: minor revision in all three roles, no blocking items
+- `15-hksj-floor`: REVISED 12 Dec; AI review: minor revision in all three roles, no blocking items; fresh independent AI review 22 Dec: minor revision (fixes applied, not re-reviewed; AI review is not peer review)
 
 Portfolio target: 40 papers at PMC flagship quality.
 <!-- journal-issue1:end -->

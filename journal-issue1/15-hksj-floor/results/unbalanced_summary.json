@@ -1,0 +1,21 @@
+{
+ "settings": 16,
+ "floored_closer": 11,
+ "unfloored_closer": 5,
+ "tau_pos_settings": 12,
+ "tau_pos_floored_closer": 11,
+ "tau0_unfloored_closer": 4,
+ "tau0_settings": 4,
+ "hksj_unfloored": [
+  89.64,
+  95.12
+ ],
+ "hksj_floored": [
+  93.8,
+  100.0
+ ],
+ "wald_reml": [
+  78.96,
+  96.71
+ ]
+}

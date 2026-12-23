@@ -1,0 +1,14 @@
+{
+ "settings": 34,
+ "unfloored": {
+  "closer": 25,
+  "beyond_mc_error": 22,
+  "within": 3
+ },
+ "floored": {
+  "closer": 9,
+  "beyond_mc_error": 4,
+  "within": 5
+ },
+ "ties": 0
+}
