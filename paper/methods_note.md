@@ -1,5 +1,7 @@
 # When the Q-floor matters: HKSJ precision overstatement at Pairwise70 scale
 
+> SUPERSEDED (24 Dec 2026): the n=6,386 / D1=3,677 / 3.64x / 17.08% figures below come from an earlier analysis and are NOT the current results. Current results are in journal-issue1/15-hksj-floor/manuscript.md: the floor changed the conclusion in 626 of 9,363 meta-analyses (6.7%) from 534 Cochrane reviews (REML refit; reproduced from results/analyses.csv, verify_numbers.py 90/90 matched).
+
 > **Correction (12 December 2026):** an earlier version said the Cochrane Handbook and RevMan require the floor and that HKSJ is RevMan's default. Both were wrong. Background and Conclusion are reworded below; no numbers changed.
 
 **Authors:** [STUDENT REWRITER, first author]¹; Mahmood Ahmad²,³ (middle); [SUPERVISING FACULTY, last/senior author]¹.
