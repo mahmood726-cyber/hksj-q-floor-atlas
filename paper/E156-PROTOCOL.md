@@ -7,6 +7,9 @@
 
 ---
 
+> SUPERSEDED (24 Dec 2026): the n=6,386 / D1=3,677 / 3.64x / 17.08% figures below come from an earlier analysis and are NOT the current results. Current results are in journal-issue1/15-hksj-floor/manuscript.md: the floor changed the conclusion in 626 of 9,363 meta-analyses (6.7%) from 534 Cochrane reviews (REML refit; reproduced from results/analyses.csv, verify_numbers.py 90/90 matched).
+
+
 S1: How large is precision overstatement when the `max(1, Q/(k−1))` HKSJ floor is omitted under I²=0, across the full Cochrane CDSR?
 S2: cochrane-modern-re's SHA-pinned REML outputs covered all 6,386 Pairwise70 MAs; Pairwise70 study-level yi/vi provided arm data.
 S3: Every MA with I²=0 and k≥2 (D₁=3,677; 57.6%) had un-floored HKSJ CIs recomputed via independent metafor; CI-width ratio and significance-loss were derived.

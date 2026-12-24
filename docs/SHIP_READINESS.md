@@ -2,6 +2,8 @@
 
 **Date:** 2026-05-12
 **HEAD:** edc5b2a639d0bcff9e05292e8cf463bec845a604
+> SUPERSEDED (24 Dec 2026): the n=6,386 / D1=3,677 / 3.64x / 17.08% figures below come from an earlier analysis and are NOT the current results. Current results are in journal-issue1/15-hksj-floor/manuscript.md: the floor changed the conclusion in 626 of 9,363 meta-analyses (6.7%) from 534 Cochrane reviews (REML refit; reproduced from results/analyses.csv, verify_numbers.py 90/90 matched).
+
 **Status:** PASS — ready for Task 20 (OTS + IA + gh) and Task 25 (v0.1.0 tag).
 
 ## Gate results

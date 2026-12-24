@@ -6,6 +6,8 @@
 
 ## [0.1.0] - 2026-05-12
 
+> SUPERSEDED (24 Dec 2026): the n=6,386 / D1=3,677 / 3.64x / 17.08% figures below come from an earlier analysis and are NOT the current results. Current results are in journal-issue1/15-hksj-floor/manuscript.md: the floor changed the conclusion in 626 of 9,363 meta-analyses (6.7%) from 534 Cochrane reviews (REML refit; reproduced from results/analyses.csv, verify_numbers.py 90/90 matched).
+
 ### Headline
 
 Across the Pairwise70 Cochrane CDSR corpus (n=6,386 MAs), the I²=0 subset where the HKSJ Q-floor applies is D₁ = **3,677 MAs (57.6%)**. On the well-defined D₁ᵃ subset (Q>0, n=3,536):

@@ -1,9 +1,11 @@
 cff-version: 1.2.0
 title: "HKSJ Q-Floor Atlas: a Pairwise70 audit of HKSJ floor impact"
+abstract: "Reanalysis of 9,363 Cochrane meta-analyses (534 reviews) with and without the HKSJ Q-floor; the floor changed the conclusion in 626 (6.7%). Manuscript draft not peer reviewed."
+# TODO (owner): confirm author list and order, given name, ORCID and corresponding e-mail; do not rely on the entries below until confirmed.
 authors:
   - family-names: "Mahmood"
     given-names: "M"
-version: "0.0.1"
+version: "0.0.1"  # TODO (owner): confirm version for the release that matches the current manuscript
 date-released: "2026-05-12"
 license: MIT
 repository-code: "https://github.com/mahmood726-cyber/hksj-q-floor-atlas"
